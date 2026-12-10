@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Panic-to-Plan Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       Unopinionated Design Tokens (--p2p-*)
+       Override these variables in a parent/theme stylesheet when merging into
+       a larger multi-tool site to match any visual aesthetic.
+       ========================================================================= */
+    .p2p-widget {
+      --p2p-bg: #ffffff;
+      --p2p-surface: #f8fafc;
+      --p2p-surface-alt: #f1f5f9;
+      --p2p-text: #0f172a;
+      --p2p-text-muted: #475569;
+      --p2p-border: #e2e8f0;
+      --p2p-border-strong: #cbd5e1;
+
+      --p2p-accent: #2563eb;
+      --p2p-accent-hover: #1d4ed8;
+      --p2p-accent-soft: #eff6ff;
+      --p2p-accent-text: #ffffff;
+
+      --p2p-buffer-bg: #fef3c7;
+      --p2p-buffer-border: #f59e0b;
+      --p2p-buffer-text: #78350f;
+
+      --p2p-warn-bg: #fff1f2;
+      --p2p-warn-border: #fda4af;
+      --p2p-warn-text: #9f1239;
+
+      --p2p-radius-sm: 6px;
+      --p2p-radius-md: 10px;
+      --p2p-radius-lg: 14px;
+
+      --p2p-space-1: 4px;
+      --p2p-space-2: 8px;
+      --p2p-space-3: 12px;
+      --p2p-space-4: 16px;
+      --p2p-space-5: 20px;
+      --p2p-space-6: 24px;
+
+      --p2p-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --p2p-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --p2p-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      font-family: var(--p2p-font-sans);
+      color: var(--p2p-text);
+      background-color: var(--p2p-bg);
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: var(--p2p-space-5);
+      border: 1px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-lg);
+      box-shadow: var(--p2p-shadow);
+    }
+
+    .p2p-widget *,
+    .p2p-widget *::before,
+    .p2p-widget *::after {
+      box-sizing: inherit;
+    }
+
+    /* Page wrapper for standalone preview; harmless when merged */
+    .p2p-page-shell {
+      min-height: 100vh;
+      padding: var(--p2p-space-4);
+      background-color: var(--p2p-surface);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    /* Header */
+    .p2p-header {
+      margin-bottom: var(--p2p-space-5);
+      padding-bottom: var(--p2p-space-4);
+      border-bottom: 1px solid var(--p2p-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--p2p-space-3);
+    }
+
+    .p2p-title {
+      margin: 0 0 var(--p2p-space-1) 0;
+      font-size: 1.375rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .p2p-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--p2p-text-muted);
+    }
+
+    .p2p-reset-btn {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: var(--p2p-space-2) var(--p2p-space-3);
+      color: var(--p2p-text-muted);
+      background-color: var(--p2p-surface);
+      border: 1px solid var(--p2p-border-strong);
+      border-radius: var(--p2p-radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .p2p-reset-btn:hover {
+      background-color: var(--p2p-surface-alt);
+      color: var(--p2p-text);
+    }
+
+    /* Form / Inputs Grid */
+    .p2p-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--p2p-space-4);
+      margin-bottom: var(--p2p-space-5);
+    }
+
+    @media (max-width: 600px) {
+      .p2p-widget {
+        padding: var(--p2p-space-4);
+        border-radius: var(--p2p-radius-md);
+      }
+      .p2p-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p2p-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--p2p-space-1);
+    }
+
+    .p2p-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--p2p-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--p2p-space-2);
+    }
+
+    .p2p-hint {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--p2p-text-muted);
+    }
+
+    .p2p-input {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--p2p-text);
+      background-color: var(--p2p-bg);
+      border: 1px solid var(--p2p-border-strong);
+      border-radius: var(--p2p-radius-sm);
+      padding: 10px 12px;
+      width: 100%;
+      min-height: 42px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .p2p-input:focus {
+      outline: none;
+      border-color: var(--p2p-accent);
+      box-shadow: 0 0 0 3px var(--p2p-accent-soft);
+    }
+
+    /* Notice / Validation Banner */
+    .p2p-notice {
+      display: none;
+      padding: var(--p2p-space-3) var(--p2p-space-4);
+      margin-bottom: var(--p2p-space-5);
+      border-radius: var(--p2p-radius-sm);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      border: 1px solid var(--p2p-warn-border);
+      background-color: var(--p2p-warn-bg);
+      color: var(--p2p-warn-text);
+    }
+
+    .p2p-notice.is-visible {
+      display: block;
+    }
+
+    .p2p-notice.is-info {
+      border-color: var(--p2p-buffer-border);
+      background-color: var(--p2p-buffer-bg);
+      color: var(--p2p-buffer-text);
+    }
+
+    /* Summary Cards */
+    .p2p-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--p2p-space-3);
+      margin-bottom: var(--p2p-space-5);
+    }
+
+    @media (max-width: 640px) {
+      .p2p-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p2p-stat {
+      background-color: var(--p2p-surface);
+      border: 1px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-md);
+      padding: var(--p2p-space-4);
+    }
+
+    .p2p-stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--p2p-text-muted);
+      margin-bottom: var(--p2p-space-1);
+    }
+
+    .p2p-stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--p2p-text);
+    }
+
+    .p2p-stat-sub {
+      font-size: 0.78rem;
+      color: var(--p2p-text-muted);
+      margin-top: var(--p2p-space-1);
+    }
+
+    /* Schedule Header & Legend */
+    .p2p-schedule-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--p2p-space-2);
+      margin-bottom: var(--p2p-space-3);
+    }
+
+    .p2p-section-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .p2p-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--p2p-space-3);
+      font-size: 0.78rem;
+      color: var(--p2p-text-muted);
+    }
+
+    .p2p-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p2p-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--p2p-border-strong);
+      background-color: var(--p2p-bg);
+    }
+
+    .p2p-swatch--buffer {
+      background-color: var(--p2p-buffer-bg);
+      border-color: var(--p2p-buffer-border);
+    }
+
+    /* Schedule List */
+    .p2p-schedule {
+      display: flex;
+      flex-direction: column;
+      gap: var(--p2p-space-2);
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .p2p-day-row {
+      display: grid;
+      grid-template-columns: 148px 1fr auto;
+      align-items: center;
+      gap: var(--p2p-space-3);
+      padding: var(--p2p-space-3) var(--p2p-space-4);
+      border: 1px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-sm);
+      background-color: var(--p2p-bg);
+      transition: background-color 0.12s ease;
+    }
+
+    @media (max-width: 600px) {
+      .p2p-day-row {
+        grid-template-columns: 1fr;
+        gap: var(--p2p-space-1);
+      }
+    }
+
+    .p2p-day-row--buffer {
+      background-color: var(--p2p-buffer-bg);
+      border-color: var(--p2p-buffer-border);
+      color: var(--p2p-buffer-text);
+    }
+
+    .p2p-day-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .p2p-day-num {
+      display: block;
+      font-family: var(--p2p-font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.75;
+    }
+
+    .p2p-day-task {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .p2p-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      justify-self: start;
+      background-color: var(--p2p-accent-soft);
+      color: var(--p2p-accent);
+    }
+
+    @media (min-width: 601px) {
+      .p2p-badge {
+        justify-self: end;
+      }
+    }
+
+    .p2p-day-row--buffer .p2p-badge {
+      background-color: rgba(255, 255, 255, 0.72);
+      color: var(--p2p-buffer-text);
+      border: 1px solid var(--p2p-buffer-border);
+    }
+
+    .p2p-empty {
+      text-align: center;
+      padding: var(--p2p-space-6);
+      color: var(--p2p-text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--p2p-border-strong);
+      border-radius: var(--p2p-radius-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="p2p-page-shell">
+    <!-- Scoped root container (.p2p-widget) for clean embedding/merging -->
+    <section class="p2p-widget" aria-label="Exam Panic-to-Plan Calculator" data-p2p-root>
+      <header class="p2p-header">
+        <div>
+          <h1 class="p2p-title">Exam Panic-to-Plan Calculator</h1>
+          <p class="p2p-subtitle">
+            Turn remaining days and chapters into a realistic daily target with built-in revision buffer days.
+          </p>
+        </div>
+        <button type="button" class="p2p-reset-btn" data-p2p-reset>Reset Defaults</button>
+      </header>
+
+      <!-- User Inputs -->
+      <form class="p2p-form-grid" data-p2p-form novalidate>
+        <div class="p2p-field">
+          <label class="p2p-label" for="p2p-days-left">
+            <span>Days Left Until Exam</span>
+            <span class="p2p-hint">Min 1 day</span>
+          </label>
+          <input
+            id="p2p-days-left"
+            class="p2p-input"
+            type="number"
+            min="1"
+            max="365"
+            step="1"
+            value="10"
+            data-p2p-input="daysLeft"
+          />
+        </div>
+
+        <div class="p2p-field">
+          <label class="p2p-label" for="p2p-total-chapters">
+            <span>Total Chapters to Cover</span>
+            <span class="p2p-hint">Final chapter #</span>
+          </label>
+          <input
+            id="p2p-total-chapters"
+            class="p2p-input"
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            value="12"
+            data-p2p-input="totalChapters"
+          />
+        </div>
+
+        <div class="p2p-field">
+          <label class="p2p-label" for="p2p-buffer-days">
+            <span>Revision / Buffer Days</span>
+            <span class="p2p-hint">At end before exam</span>
+          </label>
+          <input
+            id="p2p-buffer-days"
+            class="p2p-input"
+            type="number"
+            min="0"
+            max="180"
+            step="1"
+            value="2"
+            data-p2p-input="bufferDays"
+          />
+        </div>
+
+        <div class="p2p-field">
+          <label class="p2p-label" for="p2p-start-chapter">
+            <span>Starting Chapter</span>
+            <span class="p2p-hint">Optional (default 1)</span>
+          </label>
+          <input
+            id="p2p-start-chapter"
+            class="p2p-input"
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            value="1"
+            data-p2p-input="startChapter"
+          />
+        </div>
+      </form>
+
+      <!-- Validation / Adjustment Notice -->
+      <div class="p2p-notice" role="status" aria-live="polite" data-p2p-notice></div>
+
+      <!-- Summary Metrics -->
+      <div class="p2p-summary" data-p2p-summary>
+        <div class="p2p-stat">
+          <div class="p2p-stat-label">Daily Target</div>
+          <div class="p2p-stat-value" data-p2p-daily-target>—</div>
+          <div class="p2p-stat-sub" data-p2p-study-window>—</div>
+        </div>
+
+        <div class="p2p-stat">
+          <div class="p2p-stat-label">Chapters Remaining</div>
+          <div class="p2p-stat-value" data-p2p-remaining-chapters>—</div>
+          <div class="p2p-stat-sub" data-p2p-chapter-range>—</div>
+        </div>
+
+        <div class="p2p-stat">
+          <div class="p2p-stat-label">Exam Date</div>
+          <div class="p2p-stat-value" data-p2p-exam-date>—</div>
+          <div class="p2p-stat-sub" data-p2p-buffer-summary>—</div>
+        </div>
+      </div>
+
+      <!-- Day-by-Day Schedule -->
+      <div class="p2p-schedule-head">
+        <h2 class="p2p-section-title">Day-by-Day Plan</h2>
+        <div class="p2p-legend" aria-hidden="true">
+          <span class="p2p-legend-item">
+            <span class="p2p-swatch"></span> Study Day
+          </span>
+          <span class="p2p-legend-item">
+            <span class="p2p-swatch p2p-swatch--buffer"></span> Revision / Buffer Day
+          </span>
+        </div>
+      </div>
+
+      <div class="p2p-schedule" data-p2p-schedule></div>
+    </section>
+  </div>
+
+  <script>
+    /**
+     * Exam Panic-to-Plan Calculator
+     * Self-contained, scoped module using [data-p2p-*] hooks so it can be
+     * embedded into larger multi-tool pages without global variable collisions.
+     */
+    (function initPanicToPlanCalculator() {
+      const DEFAULTS = Object.freeze({
+        daysLeft: 10,
+        totalChapters: 12,
+        bufferDays: 2,
+        startChapter: 1
+      });
+
+      /**
+       * Parses and clamps numeric user inputs safely.
+       */
+      function readInputs(root) {
+        const getNum = (key, fallback) => {
+          const el = root.querySelector(`[data-p2p-input="${key}"]`);
+          if (!el) return fallback;
+          const parsed = parseInt(el.value, 10);
+          return Number.isFinite(parsed) ? parsed : fallback;
+        };
+
+        return {
+          daysLeft: getNum("daysLeft", DEFAULTS.daysLeft),
+          totalChapters: getNum("totalChapters", DEFAULTS.totalChapters),
+          bufferDays: getNum("bufferDays", DEFAULTS.bufferDays),
+          startChapter: getNum("startChapter", DEFAULTS.startChapter)
+        };
+      }
+
+      /**
+       * Adds `offsetDays` to a base calendar date at local midnight.
+       */
+      function addDays(baseDate, offsetDays) {
+        const next = new Date(
+          baseDate.getFullYear(),
+          baseDate.getMonth(),
+          baseDate.getDate() + offsetDays
+        );
+        return next;
+      }
+
+      /**
+       * Formats a Date cleanly (e.g., "Wed, Dec 9").
+       */
+      function formatShortDate(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric"
+        });
+      }
+
+      /**
+       * Formats a Date with year for the exam summary card.
+       */
+      function formatFullDate(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      /**
+       * Formats a fractional or whole chapter range cleanly (e.g., "Ch. 1 – 2.5").
+       */
+      function formatChapterRange(startVal, endVal) {
+        const fmt = (n) => {
+          const rounded = Math.round(n * 10) / 10;
+          return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+        };
+        if (Math.abs(endVal - startVal) < 0.05) {
+          return `Ch. ${fmt(startVal)}`;
+        }
+        return `Ch. ${fmt(startVal)} – ${fmt(endVal)}`;
+      }
+
+      /**
+       * Pure calculation helper: divides chapters across study days and
+       * reserves trailing buffer days for revision.
+       */
+      function buildPlan(raw, today) {
+        const notices = [];
+        let noticeType = "warn";
+
+        const daysLeft = Math.max(1, Math.min(365, raw.daysLeft));
+        if (raw.daysLeft < 1) {
+          notices.push("Days left adjusted to at least 1 day.");
+        }
+
+        const totalChapters = Math.max(1, Math.min(500, raw.totalChapters));
+        if (raw.totalChapters < 1) {
+          notices.push("Total chapters adjusted to at least 1.");
+        }
+
+        let startChapter = Math.max(1, Math.min(totalChapters, raw.startChapter));
+        if (raw.startChapter > totalChapters) {
+          notices.push(`Starting chapter capped at total chapters (${totalChapters}).`);
+        }
+
+        const chaptersToCover = Math.max(0, totalChapters - startChapter + 1);
+
+        // Ensure at least 1 active study day whenever there are chapters to cover
+        let bufferDays = Math.max(0, raw.bufferDays);
+        const maxAllowedBuffer = chaptersToCover > 0 ? Math.max(0, daysLeft - 1) : daysLeft;
+        if (bufferDays > maxAllowedBuffer) {
+          bufferDays = maxAllowedBuffer;
+          noticeType = "info";
+          notices.push(
+            chaptersToCover > 0
+              ? `Buffer days adjusted to ${bufferDays} so at least 1 day remains for new chapters.`
+              : `All ${daysLeft} day(s) set as revision/buffer since chapters are already covered.`
+          );
+        }
+
+        const studyDays = Math.max(0, daysLeft - bufferDays);
+        const rawPace = studyDays > 0 ? chaptersToCover / studyDays : 0;
+
+        // Realistic daily target rounded to 0.5 chapters (at least 0.5 if chapters exist)
+        const realisticTarget =
+          chaptersToCover === 0
+            ? 0
+            : Math.max(0.5, Math.ceil(rawPace * 2) / 2);
+
+        if (chaptersToCover > 0 && realisticTarget >= 4) {
+          noticeType = "info";
+          notices.push(
+            `High pace (~${realisticTarget} chapters/day). Consider trimming buffer days or prioritizing high-weight chapters.`
+          );
+        }
+
+        const schedule = [];
+        let cursor = startChapter;
+
+        for (let dayIndex = 0; dayIndex < daysLeft; dayIndex++) {
+          const dayNumber = dayIndex + 1;
+          const dateObj = addDays(today, dayIndex);
+          const isBufferDay = dayIndex >= studyDays;
+
+          if (isBufferDay) {
+            schedule.push({
+              dayNumber,
+              dateLabel: formatShortDate(dateObj),
+              isBuffer: true,
+              badge: "Buffer / Revision",
+              task:
+                chaptersToCover > 0
+                  ? `Revise Ch. ${startChapter}–${totalChapters}, practice past papers & recap weak topics`
+                  : `Full syllabus revision & mock practice`
+            });
+          } else {
+            // Distribute remaining chapters smoothly across remaining study days
+            const remainingStudyDays = studyDays - dayIndex;
+            const remainingChapters = totalChapters - cursor + 1;
+            const allocation =
+              remainingStudyDays === 1
+                ? remainingChapters
+                : Math.min(
+                    remainingChapters,
+                    Math.max(0.5, Math.min(remainingChapters, Math.ceil((remainingChapters / remainingStudyDays) * 2) / 2))
+                  );
+
+            const nextCursor = Math.min(totalChapters + 1, cursor + allocation);
+            const displayEnd = Math.min(totalChapters, nextCursor - 0.0001);
+
+            schedule.push({
+              dayNumber,
+              dateLabel: formatShortDate(dateObj),
+              isBuffer: false,
+              badge: `Study Day ${dayNumber}`,
+              task: `Cover ${formatChapterRange(cursor, displayEnd)}`
+            });
+
+            cursor = nextCursor;
+          }
+        }
+
+        const examDate = addDays(today, daysLeft);
+
+        return {
+          daysLeft,
+          studyDays,
+          bufferDays,
+          totalChapters,
+          startChapter,
+          chaptersToCover,
+          rawPace,
+          realisticTarget,
+          examDateLabel: formatFullDate(examDate),
+          schedule,
+          noticeText: notices.join(" "),
+          noticeType
+        };
+      }
+
+      /**
+       * Renders computed metrics and day-by-day rows into the scoped widget DOM.
+       */
+      function renderPlan(root, plan) {
+        const noticeEl = root.querySelector("[data-p2p-notice]");
+        const dailyTargetEl = root.querySelector("[data-p2p-daily-target]");
+        const studyWindowEl = root.querySelector("[data-p2p-study-window]");
+        const remainingChaptersEl = root.querySelector("[data-p2p-remaining-chapters]");
+        const chapterRangeEl = root.querySelector("[data-p2p-chapter-range]");
+        const examDateEl = root.querySelector("[data-p2p-exam-date]");
+        const bufferSummaryEl = root.querySelector("[data-p2p-buffer-summary]");
+        const scheduleEl = root.querySelector("[data-p2p-schedule]");
+
+        if (noticeEl) {
+          if (plan.noticeText) {
+            noticeEl.textContent = plan.noticeText;
+            noticeEl.classList.add("is-visible");
+            noticeEl.classList.toggle("is-info", plan.noticeType === "info");
+          } else {
+            noticeEl.textContent = "";
+            noticeEl.classList.remove("is-visible", "is-info");
+          }
+        }
+
+        if (dailyTargetEl) {
+          dailyTargetEl.textContent =
+            plan.chaptersToCover === 0
+              ? "0 ch / day"
+              : `${plan.realisticTarget} ch / day`;
+        }
+
+        if (studyWindowEl) {
+          const exact = plan.rawPace.toFixed(1);
+          studyWindowEl.textContent =
+            plan.chaptersToCover === 0
+              ? "All chapters already reached"
+              : `Exact avg: ${exact} ch across ${plan.studyDays} study day${plan.studyDays === 1 ? "" : "s"}`;
+        }
+
+        if (remainingChaptersEl) {
+          remainingChaptersEl.textContent = `${plan.chaptersToCover} ch`;
+        }
+
+        if (chapterRangeEl) {
+          chapterRangeEl.textContent =
+            plan.chaptersToCover === 0
+              ? `Start ${plan.startChapter} of ${plan.totalChapters}`
+              : `Chapters ${plan.startChapter} through ${plan.totalChapters}`;
+        }
+
+        if (examDateEl) {
+          examDateEl.textContent = plan.examDateLabel;
+        }
+
+        if (bufferSummaryEl) {
+          bufferSummaryEl.textContent = `${plan.bufferDays} buffer day${plan.bufferDays === 1 ? "" : "s"} · ${plan.daysLeft}d total`;
+        }
+
+        if (scheduleEl) {
+          scheduleEl.innerHTML = "";
+          if (!plan.schedule.length) {
+            scheduleEl.innerHTML = '<div class="p2p-empty">No days to display.</div>';
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          plan.schedule.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = item.isBuffer
+              ? "p2p-day-row p2p-day-row--buffer"
+              : "p2p-day-row";
+
+            const dateCol = document.createElement("div");
+            dateCol.className = "p2p-day-date";
+            dateCol.innerHTML = `<span class="p2p-day-num">DAY ${item.dayNumber}</span>${item.dateLabel}`;
+
+            const taskCol = document.createElement("div");
+            taskCol.className = "p2p-day-task";
+            taskCol.textContent = item.task;
+
+            const badgeCol = document.createElement("span");
+            badgeCol.className = "p2p-badge";
+            badgeCol.textContent = item.badge;
+
+            row.append(dateCol, taskCol, badgeCol);
+            fragment.appendChild(row);
+          });
+
+          scheduleEl.appendChild(fragment);
+        }
+      }
+
+      function attachWidget(root) {
+        const update = () => {
+          try {
+            const inputs = readInputs(root);
+            const plan = buildPlan(inputs, new Date());
+            renderPlan(root, plan);
+          } catch (err) {
+            console.error("Panic-to-Plan calculation error:", err);
+          }
+        };
+
+        root.querySelectorAll("[data-p2p-input]").forEach((input) => {
+          input.addEventListener("input", update);
+          input.addEventListener("change", update);
+        });
+
+        const resetBtn = root.querySelector("[data-p2p-reset]");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            Object.entries(DEFAULTS).forEach(([key, val]) => {
+              const input = root.querySelector(`[data-p2p-input="${key}"]`);
+              if (input) input.value = String(val);
+            });
+            update();
+          });
+        }
+
+        // Initial calculation on load
+        update();
+      }
+
+      document.querySelectorAll("[data-p2p-root]").forEach(attachWidget);
+    })();
+  </script>
+</body>
+</html>
