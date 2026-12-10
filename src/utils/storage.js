@@ -1,6 +1,8 @@
 // Thin, safe wrapper around localStorage. Every key is namespaced so
 // Pawgress never collides with other apps on the same origin.
+
 const PREFIX = 'pawgress:';
+
 
 export const KEYS = {
   initialized: 'initialized',

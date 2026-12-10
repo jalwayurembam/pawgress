@@ -1,4 +1,4 @@
-import { LayoutDashboard, Timer, ListTodo, BarChart3, CalendarCheck, Sparkles, PawPrint } from 'lucide-react';
+import { LayoutDashboard, Timer, ListTodo, BarChart3, CalendarCheck, Sparkles, PawPrint, Calculator } from 'lucide-react';
 
 export const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -8,4 +8,5 @@ export const NAV_ITEMS = [
   { to: '/habits', label: 'Habits', icon: CalendarCheck },
   { to: '/motivation', label: 'Motivation', icon: Sparkles },
   { to: '/pet', label: 'Study Buddy', icon: PawPrint },
+  { to: '/exam-panic-calculator', label: 'Exam Panic Calculator', icon: Calculator },
 ];
