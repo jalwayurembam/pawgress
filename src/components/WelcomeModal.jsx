@@ -22,7 +22,7 @@ export default function WelcomeModal() {
   };
 
   return (
-    <Modal title="Welcome to StudyNest 🌸" dismissible={false}>
+    <Modal title="Welcome to Pawgress 🌸" dismissible={false}>
       <p className="muted">A cozy space to plan, focus and grow your study habits. Let’s set up a couple of things.</p>
       <form onSubmit={(e) => { e.preventDefault(); submit(false); }} className="form-stack" noValidate>
         <Field label="What should we call you?" htmlFor="welcome-name" error={errors.name} hint="Optional — used for your greeting.">
