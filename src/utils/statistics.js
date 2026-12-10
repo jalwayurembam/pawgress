@@ -1,4 +1,4 @@
-// Every number shown in StudyNest is derived here from the recorded
+// Every number shown in Pawgress is derived here from the recorded
 // sessions, tasks and habits – nothing is hard-coded.
 import { dayKey, lastNDays, parseDayKey, WEEKDAY_SHORT, WEEKDAY_LONG, addDays, weekDays } from './date';
 

@@ -11,6 +11,7 @@ const Analytics = lazy(() => import('./pages/Analytics'));
 const Habits = lazy(() => import('./pages/Habits'));
 const Motivation = lazy(() => import('./pages/Motivation'));
 const VirtualPet = lazy(() => import('./pages/VirtualPet'));
+const ExamPanicCalculator = lazy(() => import('./pages/ExamPanicCalculatorPage'));
 
 function PageLoader() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="habits" element={page(Habits)} />
         <Route path="motivation" element={page(Motivation)} />
         <Route path="pet" element={page(VirtualPet)} />
+        <Route path="exam-panic-calculator" element={page(ExamPanicCalculator)} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

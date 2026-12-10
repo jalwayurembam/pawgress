@@ -72,7 +72,7 @@ export default function SettingsModal({ onClose }) {
       </div>
 
       <div className="settings-section danger-zone">
-        <h3>Reset StudyNest</h3>
+        <h3>Reset Pawgress</h3>
         <p className="muted">Permanently delete all tasks, habits, sessions and your pet from this browser.</p>
         {confirmReset ? (
           <div className="row gap-sm">

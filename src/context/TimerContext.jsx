@@ -77,7 +77,7 @@ export function TimerProvider({ children }) {
 
   // Show the countdown in the browser tab.
   useEffect(() => {
-    document.title = timer.status === 'running' ? `${formatClock(remaining)} · ${MODES[timer.mode].label} – StudyNest` : 'StudyNest';
+    document.title = timer.status === 'running' ? `${formatClock(remaining)} · ${MODES[timer.mode].label} – Pawgress` : 'Pawgress';
   }, [remaining, timer.status, timer.mode]);
 
   const start = useCallback(() => {
