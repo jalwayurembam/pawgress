@@ -1,4 +1,4 @@
-# StudyNest 🌸 – Student Productivity Tracker
+# Pawgress 🌸 – Student Productivity Tracker
 
 A cozy, pastel productivity app for students, built with React + Vite. Everything is stored in your browser's LocalStorage, so there's no backend to set up.
 
