@@ -10,35 +10,33 @@
 
   <style>
     /* =========================================================================
-       Unopinionated Design Tokens (--p2p-*)
-       Override these variables in a parent/theme stylesheet when merging into
-       a larger multi-tool site to match any visual aesthetic.
+       Unopinionated Design Tokens (--p2p-*) + Calm Gender-Neutral Pet Themes
        ========================================================================= */
     .p2p-widget {
-      --p2p-bg: #ffffff;
-      --p2p-surface: #f8fafc;
-      --p2p-surface-alt: #f1f5f9;
-      --p2p-text: #0f172a;
-      --p2p-text-muted: #475569;
-      --p2p-border: #e2e8f0;
-      --p2p-border-strong: #cbd5e1;
+      --p2p-bg: #faf9f5;
+      --p2p-surface: #f1efe9;
+      --p2p-surface-alt: #e6e3da;
+      --p2p-text: #222629;
+      --p2p-text-muted: #596066;
+      --p2p-border: #dcd8cd;
+      --p2p-border-strong: #b8b2a4;
 
-      --p2p-accent: #2563eb;
-      --p2p-accent-hover: #1d4ed8;
-      --p2p-accent-soft: #eff6ff;
+      --p2p-accent: #4c6b5c;
+      --p2p-accent-hover: #3b5548;
+      --p2p-accent-soft: #e5ede8;
       --p2p-accent-text: #ffffff;
 
-      --p2p-buffer-bg: #fef3c7;
-      --p2p-buffer-border: #f59e0b;
-      --p2p-buffer-text: #78350f;
+      --p2p-buffer-bg: #f6eed6;
+      --p2p-buffer-border: #cfa956;
+      --p2p-buffer-text: #664d14;
 
-      --p2p-warn-bg: #fff1f2;
-      --p2p-warn-border: #fda4af;
-      --p2p-warn-text: #9f1239;
+      --p2p-warn-bg: #f9e6e6;
+      --p2p-warn-border: #d98c8c;
+      --p2p-warn-text: #7d2929;
 
-      --p2p-radius-sm: 6px;
-      --p2p-radius-md: 10px;
-      --p2p-radius-lg: 14px;
+      --p2p-radius-sm: 8px;
+      --p2p-radius-md: 12px;
+      --p2p-radius-lg: 18px;
 
       --p2p-space-1: 4px;
       --p2p-space-2: 8px;
@@ -49,19 +47,101 @@
 
       --p2p-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --p2p-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --p2p-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --p2p-shadow: 0 6px 20px rgba(34, 38, 41, 0.06), 0 1px 3px rgba(34, 38, 41, 0.04);
 
+      position: relative;
       font-family: var(--p2p-font-sans);
       color: var(--p2p-text);
       background-color: var(--p2p-bg);
       box-sizing: border-box;
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: var(--p2p-space-5);
+      padding: var(--p2p-space-6);
       border: 1px solid var(--p2p-border);
       border-radius: var(--p2p-radius-lg);
       box-shadow: var(--p2p-shadow);
+      overflow: hidden;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Gender-Neutral Pet Palettes */
+    .p2p-widget[data-pet="panda"] {
+      --p2p-bg: #faf9f5;
+      --p2p-surface: #f1f4ef;
+      --p2p-surface-alt: #e4eae0;
+      --p2p-text: #202823;
+      --p2p-text-muted: #546159;
+      --p2p-border: #d4ddd2;
+      --p2p-border-strong: #aab8a8;
+      --p2p-accent: #4c6d58;
+      --p2p-accent-hover: #3b5746;
+      --p2p-accent-soft: #e3ede6;
+    }
+
+    .p2p-widget[data-pet="cat"] {
+      --p2p-bg: #faf8f6;
+      --p2p-surface: #f2eff3;
+      --p2p-surface-alt: #e6e1ea;
+      --p2p-text: #27252e;
+      --p2p-text-muted: #5d596b;
+      --p2p-border: #dad6e2;
+      --p2p-border-strong: #b6b0c4;
+      --p2p-accent: #5d648a;
+      --p2p-accent-hover: #495070;
+      --p2p-accent-soft: #e8eaf5;
+    }
+
+    .p2p-widget[data-pet="puppy"] {
+      --p2p-bg: #fbf9f4;
+      --p2p-surface: #f5efe4;
+      --p2p-surface-alt: #ebe1cf;
+      --p2p-text: #2d251d;
+      --p2p-text-muted: #665747;
+      --p2p-border: #e1d5c1;
+      --p2p-border-strong: #c2b093;
+      --p2p-accent: #8c6239;
+      --p2p-accent-hover: #704d2c;
+      --p2p-accent-soft: #f5eae0;
+    }
+
+    .p2p-widget[data-pet="bunny"] {
+      --p2p-bg: #f9fafb;
+      --p2p-surface: #eef3f5;
+      --p2p-surface-alt: #e0e8ec;
+      --p2p-text: #1f2a30;
+      --p2p-text-muted: #51626b;
+      --p2p-border: #cfdbe0;
+      --p2p-border-strong: #a7b9c2;
+      --p2p-accent: #476c7d;
+      --p2p-accent-hover: #365563;
+      --p2p-accent-soft: #e2eef3;
+    }
+
+    .p2p-widget[data-pet="hamster"] {
+      --p2p-bg: #fbf9f5;
+      --p2p-surface: #f6f0e3;
+      --p2p-surface-alt: #ede3cd;
+      --p2p-text: #2e261b;
+      --p2p-text-muted: #695944;
+      --p2p-border: #e3d6bc;
+      --p2p-border-strong: #c4b18d;
+      --p2p-accent: #96682e;
+      --p2p-accent-hover: #785223;
+      --p2p-accent-soft: #f7ecdc;
+    }
+
+    .p2p-widget[data-pet="sloth"] {
+      --p2p-bg: #f9faf7;
+      --p2p-surface: #eef2eb;
+      --p2p-surface-alt: #e1e8dc;
+      --p2p-text: #232b24;
+      --p2p-text-muted: #556357;
+      --p2p-border: #d2dcd0;
+      --p2p-border-strong: #a8b8a6;
+      --p2p-accent: #556e57;
+      --p2p-accent-hover: #425743;
+      --p2p-accent-soft: #e4ede5;
     }
 
     .p2p-widget *,
@@ -70,19 +150,43 @@
       box-sizing: inherit;
     }
 
-    /* Page wrapper for standalone preview; harmless when merged */
     .p2p-page-shell {
       min-height: 100vh;
-      padding: var(--p2p-space-4);
-      background-color: var(--p2p-surface);
+      padding: var(--p2p-space-5) var(--p2p-space-4);
+      background-color: #efede6;
+      background-image: linear-gradient(to bottom, rgba(34, 38, 41, 0.025) 1px, transparent 1px);
+      background-size: 100% 28px;
       display: flex;
       align-items: flex-start;
       justify-content: center;
     }
 
+    /* Subtle corner botanical & book accents */
+    .p2p-decor {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 0;
+    }
+
+    .p2p-decor--top-right {
+      top: 10px;
+      right: 14px;
+    }
+
+    .p2p-decor--bottom-left {
+      bottom: 10px;
+      left: 14px;
+    }
+
+    .p2p-widget > :not(.p2p-decor) {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Header */
     .p2p-header {
-      margin-bottom: var(--p2p-space-5);
+      margin-bottom: var(--p2p-space-4);
       padding-bottom: var(--p2p-space-4);
       border-bottom: 1px solid var(--p2p-border);
       display: flex;
@@ -90,6 +194,23 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--p2p-space-3);
+    }
+
+    .p2p-brand-row {
+      display: flex;
+      align-items: center;
+      gap: var(--p2p-space-3);
+    }
+
+    .p2p-pet-mascot {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: var(--p2p-radius-md);
+      background-color: var(--p2p-surface);
+      border: 1px solid var(--p2p-border-strong);
+      display: grid;
+      place-items: center;
     }
 
     .p2p-title {
@@ -102,16 +223,57 @@
 
     .p2p-subtitle {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.45;
       color: var(--p2p-text-muted);
     }
 
+    .p2p-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--p2p-space-2);
+    }
+
+    .p2p-pet-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background-color: var(--p2p-surface);
+      padding: 4px;
+      border-radius: var(--p2p-radius-sm);
+      border: 1px solid var(--p2p-border);
+    }
+
+    .p2p-pet-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--p2p-text-muted);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .p2p-pet-btn:hover {
+      color: var(--p2p-text);
+      background-color: var(--p2p-surface-alt);
+    }
+
+    .p2p-pet-btn.is-active {
+      background-color: var(--p2p-accent);
+      color: var(--p2p-accent-text);
+      font-weight: 600;
+    }
+
     .p2p-reset-btn {
       font-family: inherit;
-      font-size: 0.8125rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      padding: var(--p2p-space-2) var(--p2p-space-3);
+      padding: 7px 12px;
       color: var(--p2p-text-muted);
       background-color: var(--p2p-surface);
       border: 1px solid var(--p2p-border-strong);
@@ -123,6 +285,31 @@
     .p2p-reset-btn:hover {
       background-color: var(--p2p-surface-alt);
       color: var(--p2p-text);
+    }
+
+    /* Calm Desk Note */
+    .p2p-note-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--p2p-space-3);
+      padding: 10px 14px;
+      margin-bottom: var(--p2p-space-5);
+      background-color: var(--p2p-surface);
+      border-left: 3px solid var(--p2p-accent);
+      border-radius: var(--p2p-radius-sm);
+      font-size: 0.84rem;
+      color: var(--p2p-text-muted);
+    }
+
+    .p2p-note-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--p2p-accent);
+      background-color: var(--p2p-accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Form / Inputs Grid */
@@ -140,6 +327,10 @@
       }
       .p2p-form-grid {
         grid-template-columns: 1fr;
+      }
+      .p2p-note-banner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -170,17 +361,18 @@
       font-size: 0.95rem;
       font-weight: 500;
       color: var(--p2p-text);
-      background-color: var(--p2p-bg);
+      background-color: var(--p2p-surface);
       border: 1px solid var(--p2p-border-strong);
       border-radius: var(--p2p-radius-sm);
       padding: 10px 12px;
       width: 100%;
       min-height: 42px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .p2p-input:focus {
       outline: none;
+      background-color: var(--p2p-bg);
       border-color: var(--p2p-accent);
       box-shadow: 0 0 0 3px var(--p2p-accent-soft);
     }
@@ -366,7 +558,7 @@
     }
 
     .p2p-day-row--buffer .p2p-badge {
-      background-color: rgba(255, 255, 255, 0.72);
+      background-color: rgba(255, 255, 255, 0.75);
       color: var(--p2p-buffer-text);
       border: 1px solid var(--p2p-buffer-border);
     }
@@ -384,16 +576,54 @@
 <body>
   <div class="p2p-page-shell">
     <!-- Scoped root container (.p2p-widget) for clean embedding/merging -->
-    <section class="p2p-widget" aria-label="Exam Panic-to-Plan Calculator" data-p2p-root>
+    <section
+      class="p2p-widget"
+      data-pet="panda"
+      aria-label="Exam Panic-to-Plan Calculator"
+      data-p2p-root
+    >
+      <!-- Subtle Books & Leaf Sprig Decoration (Top-Right) -->
+      <svg class="p2p-decor p2p-decor--top-right" width="84" height="44" viewBox="0 0 84 44" fill="none" aria-hidden="true">
+        <rect x="6" y="24" width="34" height="8" rx="2" fill="#cfd9cf" stroke="#556658" stroke-width="1.4"/>
+        <rect x="10" y="16" width="28" height="8" rx="2" fill="#dce4dc" stroke="#556658" stroke-width="1.4"/>
+        <path d="M54 28C54 17 64 10 76 10C75 21 67 28 54 28Z" fill="#a8c2a9" stroke="#4c6d58" stroke-width="1.4"/>
+        <path d="M54 28L71 14" stroke="#4c6d58" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Subtle Leaf Sprig Decoration (Bottom-Left) -->
+      <svg class="p2p-decor p2p-decor--bottom-left" width="64" height="32" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+        <path d="M8 24C14 12 26 8 38 10C31 19 21 24 8 24Z" fill="#b7ccb8" stroke="#4c6d58" stroke-width="1.3"/>
+        <path d="M8 24L33 13" stroke="#4c6d58" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+
       <header class="p2p-header">
-        <div>
-          <h1 class="p2p-title">Exam Panic-to-Plan Calculator</h1>
-          <p class="p2p-subtitle">
-            Turn remaining days and chapters into a realistic daily target with built-in revision buffer days.
-          </p>
+        <div class="p2p-brand-row">
+          <div class="p2p-pet-mascot" data-p2p-pet-mascot aria-hidden="true"></div>
+          <div>
+            <h1 class="p2p-title">Exam Panic-to-Plan Calculator</h1>
+            <p class="p2p-subtitle">
+              Turn remaining days and chapters into a steady daily target with built-in revision buffer days.
+            </p>
+          </div>
         </div>
-        <button type="button" class="p2p-reset-btn" data-p2p-reset>Reset Defaults</button>
+
+        <div class="p2p-header-actions">
+          <div class="p2p-pet-switcher" role="group" aria-label="Choose your study pet">
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="cat">Cat</button>
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="puppy">Puppy</button>
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="bunny">Bunny</button>
+            <button type="button" class="p2p-pet-btn is-active" data-p2p-pet-btn="panda">Panda</button>
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="hamster">Hamster</button>
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="sloth">Sloth</button>
+          </div>
+          <button type="button" class="p2p-reset-btn" data-p2p-reset>Reset Defaults</button>
+        </div>
       </header>
+
+      <div class="p2p-note-banner">
+        <span data-p2p-pet-quote>Steady focus beats cramming — clear the desk, pick one chapter, and take regular breaks.</span>
+        <span class="p2p-note-tag" data-p2p-pet-tag>Panda · Steady Focus</span>
+      </div>
 
       <!-- User Inputs -->
       <form class="p2p-form-grid" data-p2p-form novalidate>
@@ -509,329 +739,83 @@
 
   <script>
     /**
-     * Exam Panic-to-Plan Calculator
-     * Self-contained, scoped module using [data-p2p-*] hooks so it can be
-     * embedded into larger multi-tool pages without global variable collisions.
+     * Exam Panic-to-Plan Calculator + Gender-Neutral Study Pet Themes
      */
     (function initPanicToPlanCalculator() {
       const DEFAULTS = Object.freeze({
         daysLeft: 10,
         totalChapters: 12,
         bufferDays: 2,
-        startChapter: 1
+        startChapter: 1,
+        pet: "panda"
       });
 
-      /**
-       * Parses and clamps numeric user inputs safely.
-       */
-      function readInputs(root) {
-        const getNum = (key, fallback) => {
-          const el = root.querySelector(`[data-p2p-input="${key}"]`);
-          if (!el) return fallback;
-          const parsed = parseInt(el.value, 10);
-          return Number.isFinite(parsed) ? parsed : fallback;
-        };
-
-        return {
-          daysLeft: getNum("daysLeft", DEFAULTS.daysLeft),
-          totalChapters: getNum("totalChapters", DEFAULTS.totalChapters),
-          bufferDays: getNum("bufferDays", DEFAULTS.bufferDays),
-          startChapter: getNum("startChapter", DEFAULTS.startChapter)
-        };
-      }
-
-      /**
-       * Adds `offsetDays` to a base calendar date at local midnight.
-       */
-      function addDays(baseDate, offsetDays) {
-        const next = new Date(
-          baseDate.getFullYear(),
-          baseDate.getMonth(),
-          baseDate.getDate() + offsetDays
-        );
-        return next;
-      }
-
-      /**
-       * Formats a Date cleanly (e.g., "Wed, Dec 9").
-       */
-      function formatShortDate(date) {
-        return date.toLocaleDateString(undefined, {
-          weekday: "short",
-          month: "short",
-          day: "numeric"
-        });
-      }
-
-      /**
-       * Formats a Date with year for the exam summary card.
-       */
-      function formatFullDate(date) {
-        return date.toLocaleDateString(undefined, {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        });
-      }
-
-      /**
-       * Formats a fractional or whole chapter range cleanly (e.g., "Ch. 1 – 2.5").
-       */
-      function formatChapterRange(startVal, endVal) {
-        const fmt = (n) => {
-          const rounded = Math.round(n * 10) / 10;
-          return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-        };
-        if (Math.abs(endVal - startVal) < 0.05) {
-          return `Ch. ${fmt(startVal)}`;
-        }
-        return `Ch. ${fmt(startVal)} – ${fmt(endVal)}`;
-      }
-
-      /**
-       * Pure calculation helper: divides chapters across study days and
-       * reserves trailing buffer days for revision.
-       */
-      function buildPlan(raw, today) {
-        const notices = [];
-        let noticeType = "warn";
-
-        const daysLeft = Math.max(1, Math.min(365, raw.daysLeft));
-        if (raw.daysLeft < 1) {
-          notices.push("Days left adjusted to at least 1 day.");
-        }
-
-        const totalChapters = Math.max(1, Math.min(500, raw.totalChapters));
-        if (raw.totalChapters < 1) {
-          notices.push("Total chapters adjusted to at least 1.");
-        }
-
-        let startChapter = Math.max(1, Math.min(totalChapters, raw.startChapter));
-        if (raw.startChapter > totalChapters) {
-          notices.push(`Starting chapter capped at total chapters (${totalChapters}).`);
-        }
-
-        const chaptersToCover = Math.max(0, totalChapters - startChapter + 1);
-
-        // Ensure at least 1 active study day whenever there are chapters to cover
-        let bufferDays = Math.max(0, raw.bufferDays);
-        const maxAllowedBuffer = chaptersToCover > 0 ? Math.max(0, daysLeft - 1) : daysLeft;
-        if (bufferDays > maxAllowedBuffer) {
-          bufferDays = maxAllowedBuffer;
-          noticeType = "info";
-          notices.push(
-            chaptersToCover > 0
-              ? `Buffer days adjusted to ${bufferDays} so at least 1 day remains for new chapters.`
-              : `All ${daysLeft} day(s) set as revision/buffer since chapters are already covered.`
-          );
-        }
-
-        const studyDays = Math.max(0, daysLeft - bufferDays);
-        const rawPace = studyDays > 0 ? chaptersToCover / studyDays : 0;
-
-        // Realistic daily target rounded to 0.5 chapters (at least 0.5 if chapters exist)
-        const realisticTarget =
-          chaptersToCover === 0
-            ? 0
-            : Math.max(0.5, Math.ceil(rawPace * 2) / 2);
-
-        if (chaptersToCover > 0 && realisticTarget >= 4) {
-          noticeType = "info";
-          notices.push(
-            `High pace (~${realisticTarget} chapters/day). Consider trimming buffer days or prioritizing high-weight chapters.`
-          );
-        }
-
-        const schedule = [];
-        let cursor = startChapter;
-
-        for (let dayIndex = 0; dayIndex < daysLeft; dayIndex++) {
-          const dayNumber = dayIndex + 1;
-          const dateObj = addDays(today, dayIndex);
-          const isBufferDay = dayIndex >= studyDays;
-
-          if (isBufferDay) {
-            schedule.push({
-              dayNumber,
-              dateLabel: formatShortDate(dateObj),
-              isBuffer: true,
-              badge: "Buffer / Revision",
-              task:
-                chaptersToCover > 0
-                  ? `Revise Ch. ${startChapter}–${totalChapters}, practice past papers & recap weak topics`
-                  : `Full syllabus revision & mock practice`
-            });
-          } else {
-            // Distribute remaining chapters smoothly across remaining study days
-            const remainingStudyDays = studyDays - dayIndex;
-            const remainingChapters = totalChapters - cursor + 1;
-            const allocation =
-              remainingStudyDays === 1
-                ? remainingChapters
-                : Math.min(
-                    remainingChapters,
-                    Math.max(0.5, Math.min(remainingChapters, Math.ceil((remainingChapters / remainingStudyDays) * 2) / 2))
-                  );
-
-            const nextCursor = Math.min(totalChapters + 1, cursor + allocation);
-            const displayEnd = Math.min(totalChapters, nextCursor - 0.0001);
-
-            schedule.push({
-              dayNumber,
-              dateLabel: formatShortDate(dateObj),
-              isBuffer: false,
-              badge: `Study Day ${dayNumber}`,
-              task: `Cover ${formatChapterRange(cursor, displayEnd)}`
-            });
-
-            cursor = nextCursor;
-          }
-        }
-
-        const examDate = addDays(today, daysLeft);
-
-        return {
-          daysLeft,
-          studyDays,
-          bufferDays,
-          totalChapters,
-          startChapter,
-          chaptersToCover,
-          rawPace,
-          realisticTarget,
-          examDateLabel: formatFullDate(examDate),
-          schedule,
-          noticeText: notices.join(" "),
-          noticeType
-        };
-      }
-
-      /**
-       * Renders computed metrics and day-by-day rows into the scoped widget DOM.
-       */
-      function renderPlan(root, plan) {
-        const noticeEl = root.querySelector("[data-p2p-notice]");
-        const dailyTargetEl = root.querySelector("[data-p2p-daily-target]");
-        const studyWindowEl = root.querySelector("[data-p2p-study-window]");
-        const remainingChaptersEl = root.querySelector("[data-p2p-remaining-chapters]");
-        const chapterRangeEl = root.querySelector("[data-p2p-chapter-range]");
-        const examDateEl = root.querySelector("[data-p2p-exam-date]");
-        const bufferSummaryEl = root.querySelector("[data-p2p-buffer-summary]");
-        const scheduleEl = root.querySelector("[data-p2p-schedule]");
-
-        if (noticeEl) {
-          if (plan.noticeText) {
-            noticeEl.textContent = plan.noticeText;
-            noticeEl.classList.add("is-visible");
-            noticeEl.classList.toggle("is-info", plan.noticeType === "info");
-          } else {
-            noticeEl.textContent = "";
-            noticeEl.classList.remove("is-visible", "is-info");
-          }
-        }
-
-        if (dailyTargetEl) {
-          dailyTargetEl.textContent =
-            plan.chaptersToCover === 0
-              ? "0 ch / day"
-              : `${plan.realisticTarget} ch / day`;
-        }
-
-        if (studyWindowEl) {
-          const exact = plan.rawPace.toFixed(1);
-          studyWindowEl.textContent =
-            plan.chaptersToCover === 0
-              ? "All chapters already reached"
-              : `Exact avg: ${exact} ch across ${plan.studyDays} study day${plan.studyDays === 1 ? "" : "s"}`;
-        }
-
-        if (remainingChaptersEl) {
-          remainingChaptersEl.textContent = `${plan.chaptersToCover} ch`;
-        }
-
-        if (chapterRangeEl) {
-          chapterRangeEl.textContent =
-            plan.chaptersToCover === 0
-              ? `Start ${plan.startChapter} of ${plan.totalChapters}`
-              : `Chapters ${plan.startChapter} through ${plan.totalChapters}`;
-        }
-
-        if (examDateEl) {
-          examDateEl.textContent = plan.examDateLabel;
-        }
-
-        if (bufferSummaryEl) {
-          bufferSummaryEl.textContent = `${plan.bufferDays} buffer day${plan.bufferDays === 1 ? "" : "s"} · ${plan.daysLeft}d total`;
-        }
-
-        if (scheduleEl) {
-          scheduleEl.innerHTML = "";
-          if (!plan.schedule.length) {
-            scheduleEl.innerHTML = '<div class="p2p-empty">No days to display.</div>';
-            return;
-          }
-
-          const fragment = document.createDocumentFragment();
-          plan.schedule.forEach((item) => {
-            const row = document.createElement("div");
-            row.className = item.isBuffer
-              ? "p2p-day-row p2p-day-row--buffer"
-              : "p2p-day-row";
-
-            const dateCol = document.createElement("div");
-            dateCol.className = "p2p-day-date";
-            dateCol.innerHTML = `<span class="p2p-day-num">DAY ${item.dayNumber}</span>${item.dateLabel}`;
-
-            const taskCol = document.createElement("div");
-            taskCol.className = "p2p-day-task";
-            taskCol.textContent = item.task;
-
-            const badgeCol = document.createElement("span");
-            badgeCol.className = "p2p-badge";
-            badgeCol.textContent = item.badge;
-
-            row.append(dateCol, taskCol, badgeCol);
-            fragment.appendChild(row);
-          });
-
-          scheduleEl.appendChild(fragment);
-        }
-      }
-
-      function attachWidget(root) {
-        const update = () => {
-          try {
-            const inputs = readInputs(root);
-            const plan = buildPlan(inputs, new Date());
-            renderPlan(root, plan);
-          } catch (err) {
-            console.error("Panic-to-Plan calculation error:", err);
-          }
-        };
-
-        root.querySelectorAll("[data-p2p-input]").forEach((input) => {
-          input.addEventListener("input", update);
-          input.addEventListener("change", update);
-        });
-
-        const resetBtn = root.querySelector("[data-p2p-reset]");
-        if (resetBtn) {
-          resetBtn.addEventListener("click", () => {
-            Object.entries(DEFAULTS).forEach(([key, val]) => {
-              const input = root.querySelector(`[data-p2p-input="${key}"]`);
-              if (input) input.value = String(val);
-            });
-            update();
-          });
-        }
-
-        // Initial calculation on load
-        update();
-      }
-
-      document.querySelectorAll("[data-p2p-root]").forEach(attachWidget);
-    })();
-  </script>
-</body>
-</html>
+      const PET_THEMES = Object.freeze({
+        cat: {
+          tag: "Cat · Quiet Desk",
+          quote: "Quiet sessions add up — read through your notes at a calm, unhurried pace.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22L14 11L21 18" fill="#d5d1de" stroke="#27252e" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M36 22L34 11L27 18" fill="#d5d1de" stroke="#27252e" stroke-width="2" stroke-linejoin="round"/>
+              <ellipse cx="24" cy="28" rx="14" ry="11.5" fill="#f7f5fa" stroke="#27252e" stroke-width="2"/>
+              <circle cx="19.5" cy="27" r="2" fill="#27252e"/>
+              <circle cx="28.5" cy="27" r="2" fill="#27252e"/>
+              <path d="M22.5 31L25.5 31L24 32.6L22.5 31Z" fill="#5d648a"/>
+              <path d="M21.5 34.5C22.7 35.5 23.5 35.2 24 34.3C24.5 35.2 25.3 35.5 26.5 34.5" stroke="#27252e" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        puppy: {
+          tag: "Puppy · Consistent Pace",
+          quote: "Show up for today's block, check off the task, and keep momentum rolling.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="11" cy="25" rx="4.2" ry="8.5" transform="rotate(14 11 25)" fill="#c79f72" stroke="#2d251d" stroke-width="2"/>
+              <ellipse cx="37" cy="25" rx="4.2" ry="8.5" transform="rotate(-14 37 25)" fill="#c79f72" stroke="#2d251d" stroke-width="2"/>
+              <ellipse cx="24" cy="27" rx="13.5" ry="11.5" fill="#ead4b5" stroke="#2d251d" stroke-width="2"/>
+              <circle cx="19.5" cy="26" r="2" fill="#2d251d"/>
+              <circle cx="28.5" cy="26" r="2" fill="#2d251d"/>
+              <ellipse cx="24" cy="30.5" rx="2.6" ry="1.9" fill="#2d251d"/>
+              <path d="M21 34.5C22.4 35.8 25.6 35.8 27 34.5" stroke="#2d251d" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        bunny: {
+          tag: "Bunny · Clear Routine",
+          quote: "A simple daily plan takes the guesswork out of studying — stick to the schedule.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="19" cy="13.5" rx="3.4" ry="9" fill="#e6eff3" stroke="#1f2a30" stroke-width="2"/>
+              <ellipse cx="29" cy="13.5" rx="3.4" ry="9" fill="#e6eff3" stroke="#1f2a30" stroke-width="2"/>
+              <ellipse cx="24" cy="29" rx="13" ry="10.5" fill="#f7fafc" stroke="#1f2a30" stroke-width="2"/>
+              <circle cx="19.5" cy="28" r="2" fill="#1f2a30"/>
+              <circle cx="28.5" cy="28" r="2" fill="#1f2a30"/>
+              <circle cx="24" cy="31.5" r="1.7" fill="#476c7d"/>
+              <path d="M21.5 34.5C22.7 35.4 23.5 35.1 24 34.2C24.5 35.1 25.3 35.4 26.5 34.5" stroke="#1f2a30" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        panda: {
+          tag: "Panda · Steady Focus",
+          quote: "Steady focus beats cramming — clear the desk, pick one chapter, and take regular breaks.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12.5" cy="13.5" r="5.5" fill="#202823"/>
+              <circle cx="35.5" cy="13.5" r="5.5" fill="#202823"/>
+              <ellipse cx="24" cy="27" rx="14.5" ry="12" fill="#ffffff" stroke="#202823" stroke-width="2"/>
+              <ellipse cx="18.8" cy="26.5" rx="3.5" ry="4.3" transform="rotate(-12 18.8 26.5)" fill="#202823"/>
+              <ellipse cx="29.2" cy="26.5" rx="3.5" ry="4.3" transform="rotate(12 29.2 26.5)" fill="#202823"/>
+              <circle cx="19.2" cy="25.6" r="1.2" fill="#ffffff"/>
+              <circle cx="28.8" cy="25.6" r="1.2" fill="#ffffff"/>
+              <ellipse cx="24" cy="31" rx="2.2" ry="1.5" fill="#202823"/>
+              <path d="M21 34.5C22.3 35.8 25.7 35.8 27 34.5" stroke="#202823" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        hamster: {
+          tag: "Hamster · Daily Reps",
+          quote: "Small daily reps keep stress low — finish today's pages and leave tomorrow's for tomorrow.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12.5" cy="16.5" r="4.8" fill="#d9b482
