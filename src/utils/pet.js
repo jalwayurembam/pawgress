@@ -1,13 +1,16 @@
 // Virtual pet rules: what pets exist, what the shop sells, how stats decay,
 // and how mood is derived from happiness + fullness.
 
+
 export const PETS = {
   cat: { emoji: '🐱', label: 'Cat', defaultName: 'Mochi', blurb: 'Curious, cuddly and loves quiet study sessions.' },
   dog: { emoji: '🐶', label: 'Puppy', defaultName: 'Biscuit', blurb: 'Endlessly loyal — cheers every finished task.' },
   bunny: { emoji: '🐰', label: 'Bunny', defaultName: 'Clover', blurb: 'Soft, gentle and fond of daily routines.' },
   panda: { emoji: '🐼', label: 'Panda', defaultName: 'Bao', blurb: 'Calm and steady — the king of long focus.' },
   hamster: { emoji: '🐹', label: 'Hamster', defaultName: 'Peanut', blurb: 'Tiny but mighty. Always on the wheel.' },
+  sloth: { emoji: '🦥', label: 'Sloth', defaultName: 'Slowmo', blurb: 'Sleepy, peaceful and loves slow study days.' },
 };
+
 
 export const FOODS = [
   { id: 'apple', emoji: '🍎', name: 'Apple', price: 4, fullness: 10, happiness: 2 },

@@ -38,7 +38,11 @@ function PetPicker({ initialType, initialName = '', onConfirm, onCancel }) {
       <div className="pet-picker" role="radiogroup" aria-label="Choose a pet">
         {Object.entries(PETS).map(([key, p]) => (
           <button type="button" key={key} role="radio" aria-checked={type === key} className={`pet-option ${type === key ? 'is-active' : ''}`} onClick={() => choose(key)}>
-            <span className="pet-option__emoji" aria-hidden>{p.emoji}</span>
+           <img
+  className="pet-option__image"
+  src={`/pets/${key}.png`}
+  alt={p.label}
+/>
             <strong>{p.label}</strong>
             <small>{p.blurb}</small>
           </button>
@@ -90,7 +94,11 @@ export default function VirtualPet() {
         <section className={`card pet-stage mood-${mood.key}`}>
           <div className="pet-stage__scene">
             <span className="pet-stage__mood" title={mood.label}>{mood.emoji}</span>
-            <span className="pet-stage__pet" role="img" aria-label={`${info.label}, feeling ${mood.label}`}>{info.emoji}</span>
+            <img
+  className="pet-stage__pet"
+  src={`/pets/${pet.type}.png`}
+  alt={`${info.label}, feeling ${mood.label}`}
+/>
             <span className="pet-stage__shadow" aria-hidden />
           </div>
           <div className="pet-stage__name">

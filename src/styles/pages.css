@@ -172,17 +172,39 @@
 }
 .pet-option:hover { transform: translateY(-2px); border-color: var(--lavender-200); }
 .pet-option.is-active { border-color: var(--lavender-400); background: var(--lavender-50); box-shadow: var(--shadow-sm); }
-.pet-option__emoji { font-size: 2.6rem; line-height: 1.2; }
+.pet-option__image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+}
 .pet-option small { color: var(--muted); font-size: 0.78rem; }
 
 .pet-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
 .pet-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: linear-gradient(180deg, var(--blue-50), var(--cream-50) 70%); }
 .pet-stage__scene { position: relative; width: 200px; height: 190px; display: grid; place-items: center; }
-.pet-stage__pet { font-size: 7.5rem; line-height: 1; animation: idle 3s ease-in-out infinite; filter: drop-shadow(0 8px 12px rgba(91, 74, 156, 0.15)); }
+.pet-stage__pet {
+  width: 145px;
+  height: 155px;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 1;
+  animation: idle 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(91, 74, 156, 0.15));
+}
 .pet-stage__shadow { position: absolute; bottom: 6px; width: 110px; height: 14px; border-radius: 50%; background: rgba(91, 74, 156, 0.12); animation: shadow 3s ease-in-out infinite; }
 .pet-stage__mood { position: absolute; top: 4px; right: 12px; font-size: 1.8rem; background: #fff; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; box-shadow: var(--shadow); }
 .mood-ecstatic .pet-stage__pet { animation: bounce 0.9s ease-in-out infinite; }
-.mood-sad .pet-stage__pet, .mood-hungry .pet-stage__pet { animation: none; transform: translateY(10px) rotate(-4deg); filter: grayscale(0.25) drop-shadow(0 8px 12px rgba(91, 74, 156, 0.15)); }
+.mood-sad .pet-stage__pet {
+  animation: none;
+  transform: translateY(10px) rotate(-4deg);
+  filter: grayscale(0.25) drop-shadow(0 8px 12px rgba(91, 74, 156, 0.15));
+}
+
+.mood-hungry .pet-stage__pet {
+  animation: hungryWobble 1.2s ease-in-out infinite;
+}
 .mood-sleepy .pet-stage__pet { animation: breathe 4s ease-in-out infinite; }
 .pet-stage__name { display: flex; align-items: center; gap: 4px; }
 .pet-stage__name h2 { font-size: 1.6rem; }
@@ -222,10 +244,65 @@
 .shop-item small { font-size: 0.75rem; }
 .shop-item .btn { margin-top: 4px; }
 
-@keyframes idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.85); opacity: 0.7; } }
-@keyframes bounce { 0%, 100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-18px) scale(1.04, 0.97); } 60% { transform: translateY(-14px) rotate(3deg); } }
-@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04) translateY(2px); } }
+
+/* Pet idle movement */
+@keyframes idle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+/* Ground shadow */
+@keyframes shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.85);
+    opacity: 0.7;
+  }
+}
+
+/* Happy pet jumping */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-20px) scale(1.04, 0.97);
+  }
+  60% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+/* Sleepy pet breathing */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04) translateY(3px);
+  }
+}
+
+/* Hungry pet wobbling */
+@keyframes hungryWobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -246,6 +323,9 @@
   .encouragement { flex-direction: column; align-items: stretch; text-align: center; }
   .encouragement .btn { align-self: center; }
   .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .pet-stage__pet { font-size: 6rem; }
+ .pet-stage__pet {
+  width: 120px;
+  height: 130px;
+}
   .pomodoro .progress-ring { transform: scale(0.88); margin: -14px 0; }
 }
