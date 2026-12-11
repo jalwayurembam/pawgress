@@ -818,4 +818,350 @@
           quote: "Small daily reps keep stress low — finish today's pages and leave tomorrow's for tomorrow.",
           svg: `
             <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12.5" cy="16.5" r="4.8" fill="#d9b482
+              <circle cx="12.5" cy="16.5" r="4.8" fill="#d9b482" stroke="#2e261b" stroke-width="2"/>
+              <circle cx="35.5" cy="16.5" r="4.8" fill="#d9b482" stroke="#2e261b" stroke-width="2"/>
+              <ellipse cx="24" cy="28" rx="14" ry="11.5" fill="#f3dfc0" stroke="#2e261b" stroke-width="2"/>
+              <circle cx="19.5" cy="27" r="2" fill="#2e261b"/>
+              <circle cx="28.5" cy="27" r="2" fill="#2e261b"/>
+              <circle cx="24" cy="30.5" r="1.8" fill="#96682e"/>
+              <path d="M21.5 34C22.6 35 23.5 34.8 24 34C24.5 34.8 25.4 35 26.5 34" stroke="#2e261b" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        sloth: {
+          tag: "Sloth · Calm Pacing",
+          quote: "No rushing needed — pace yourself across your study days and protect your revision buffer.",
+          svg: `
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="24" cy="27.5" rx="14" ry="11.5" fill="#dce4d9" stroke="#232b24" stroke-width="2"/>
+              <ellipse cx="18.5" cy="27.5" rx="4.5" ry="5.5" fill="#f4f7f2" stroke="#232b24" stroke-width="1.6"/>
+              <ellipse cx="29.5" cy="27.5" rx="4.5" ry="5.5" fill="#f4f7f2" stroke="#232b24" stroke-width="1.6"/>
+              <circle cx="18.5" cy="27.5" r="1.8" fill="#232b24"/>
+              <circle cx="29.5" cy="27.5" r="1.8" fill="#232b24"/>
+              <ellipse cx="24" cy="30.5" rx="2.4" ry="1.7" fill="#556e57"/>
+              <path d="M21.2 34.2C22.6 35.3 25.4 35.3 26.8 34.2" stroke="#232b24" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          `
+        }
+      });
+
+      function applyPetTheme(root, petKey) {
+        const key = Object.prototype.hasOwnProperty.call(PET_THEMES, petKey)
+          ? petKey
+          : DEFAULTS.pet;
+        const theme = PET_THEMES[key];
+
+        root.setAttribute("data-pet", key);
+
+        const mascotEl = root.querySelector("[data-p2p-pet-mascot]");
+        const quoteEl = root.querySelector("[data-p2p-pet-quote]");
+        const tagEl = root.querySelector("[data-p2p-pet-tag]");
+
+        if (mascotEl) mascotEl.innerHTML = theme.svg;
+        if (quoteEl) quoteEl.textContent = theme.quote;
+        if (tagEl) tagEl.textContent = theme.tag;
+
+        root.querySelectorAll("[data-p2p-pet-btn]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-p2p-pet-btn") === key);
+        });
+      }
+
+      function readInputs(root) {
+        const getNum = (key, fallback) => {
+          const el = root.querySelector(`[data-p2p-input="${key}"]`);
+          if (!el) return fallback;
+          const parsed = parseInt(el.value, 10);
+          return Number.isFinite(parsed) ? parsed : fallback;
+        };
+
+        return {
+          daysLeft: getNum("daysLeft", DEFAULTS.daysLeft),
+          totalChapters: getNum("totalChapters", DEFAULTS.totalChapters),
+          bufferDays: getNum("bufferDays", DEFAULTS.bufferDays),
+          startChapter: getNum("startChapter", DEFAULTS.startChapter)
+        };
+      }
+
+      function addDays(baseDate, offsetDays) {
+        return new Date(
+          baseDate.getFullYear(),
+          baseDate.getMonth(),
+          baseDate.getDate() + offsetDays
+        );
+      }
+
+      function formatShortDate(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric"
+        });
+      }
+
+      function formatFullDate(date) {
+        return date.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      function formatChapterRange(startVal, endVal) {
+        const fmt = (n) => {
+          const rounded = Math.round(n * 10) / 10;
+          return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+        };
+        if (Math.abs(endVal - startVal) < 0.05) {
+          return `Ch. ${fmt(startVal)}`;
+        }
+        return `Ch. ${fmt(startVal)} – ${fmt(endVal)}`;
+      }
+
+      function buildPlan(raw, today) {
+        const notices = [];
+        let noticeType = "warn";
+
+        const daysLeft = Math.max(1, Math.min(365, raw.daysLeft));
+        if (raw.daysLeft < 1) {
+          notices.push("Days left adjusted to at least 1 day.");
+        }
+
+        const totalChapters = Math.max(1, Math.min(500, raw.totalChapters));
+        if (raw.totalChapters < 1) {
+          notices.push("Total chapters adjusted to at least 1.");
+        }
+
+        const startChapter = Math.max(1, Math.min(totalChapters, raw.startChapter));
+        if (raw.startChapter > totalChapters) {
+          notices.push(`Starting chapter capped at total chapters (${totalChapters}).`);
+        }
+
+        const chaptersToCover = Math.max(0, totalChapters - startChapter + 1);
+
+        let bufferDays = Math.max(0, raw.bufferDays);
+        const maxAllowedBuffer = chaptersToCover > 0 ? Math.max(0, daysLeft - 1) : daysLeft;
+        if (bufferDays > maxAllowedBuffer) {
+          bufferDays = maxAllowedBuffer;
+          noticeType = "info";
+          notices.push(
+            chaptersToCover > 0
+              ? `Buffer days adjusted to ${bufferDays} so at least 1 day remains for new chapters.`
+              : `All ${daysLeft} day(s) set as revision/buffer since chapters are already covered.`
+          );
+        }
+
+        const studyDays = Math.max(0, daysLeft - bufferDays);
+        const rawPace = studyDays > 0 ? chaptersToCover / studyDays : 0;
+
+        const realisticTarget =
+          chaptersToCover === 0
+            ? 0
+            : Math.max(0.5, Math.ceil(rawPace * 2) / 2);
+
+        if (chaptersToCover > 0 && realisticTarget >= 4) {
+          noticeType = "info";
+          notices.push(
+            `High pace (~${realisticTarget} chapters/day). Consider trimming buffer days or prioritizing high-weight chapters.`
+          );
+        }
+
+        const schedule = [];
+        let cursor = startChapter;
+
+        for (let dayIndex = 0; dayIndex < daysLeft; dayIndex++) {
+          const dayNumber = dayIndex + 1;
+          const dateObj = addDays(today, dayIndex);
+          const isBufferDay = dayIndex >= studyDays;
+
+          if (isBufferDay) {
+            schedule.push({
+              dayNumber,
+              dateLabel: formatShortDate(dateObj),
+              isBuffer: true,
+              badge: "Buffer / Revision",
+              task:
+                chaptersToCover > 0
+                  ? `Revise Ch. ${startChapter}–${totalChapters}, practice past papers & recap weak topics`
+                  : `Full syllabus revision & mock practice`
+            });
+          } else {
+            const remainingStudyDays = studyDays - dayIndex;
+            const remainingChapters = totalChapters - cursor + 1;
+            const allocation =
+              remainingStudyDays === 1
+                ? remainingChapters
+                : Math.min(
+                    remainingChapters,
+                    Math.max(0.5, Math.min(remainingChapters, Math.ceil((remainingChapters / remainingStudyDays) * 2) / 2))
+                  );
+
+            const nextCursor = Math.min(totalChapters + 1, cursor + allocation);
+            const displayEnd = Math.min(totalChapters, nextCursor - 0.0001);
+
+            schedule.push({
+              dayNumber,
+              dateLabel: formatShortDate(dateObj),
+              isBuffer: false,
+              badge: `Study Day ${dayNumber}`,
+              task: `Cover ${formatChapterRange(cursor, displayEnd)}`
+            });
+
+            cursor = nextCursor;
+          }
+        }
+
+        const examDate = addDays(today, daysLeft);
+
+        return {
+          daysLeft,
+          studyDays,
+          bufferDays,
+          totalChapters,
+          startChapter,
+          chaptersToCover,
+          rawPace,
+          realisticTarget,
+          examDateLabel: formatFullDate(examDate),
+          schedule,
+          noticeText: notices.join(" "),
+          noticeType
+        };
+      }
+
+      function renderPlan(root, plan) {
+        const noticeEl = root.querySelector("[data-p2p-notice]");
+        const dailyTargetEl = root.querySelector("[data-p2p-daily-target]");
+        const studyWindowEl = root.querySelector("[data-p2p-study-window]");
+        const remainingChaptersEl = root.querySelector("[data-p2p-remaining-chapters]");
+        const chapterRangeEl = root.querySelector("[data-p2p-chapter-range]");
+        const examDateEl = root.querySelector("[data-p2p-exam-date]");
+        const bufferSummaryEl = root.querySelector("[data-p2p-buffer-summary]");
+        const scheduleEl = root.querySelector("[data-p2p-schedule]");
+
+        if (noticeEl) {
+          if (plan.noticeText) {
+            noticeEl.textContent = plan.noticeText;
+            noticeEl.classList.add("is-visible");
+            noticeEl.classList.toggle("is-info", plan.noticeType === "info");
+          } else {
+            noticeEl.textContent = "";
+            noticeEl.classList.remove("is-visible", "is-info");
+          }
+        }
+
+        if (dailyTargetEl) {
+          dailyTargetEl.textContent =
+            plan.chaptersToCover === 0
+              ? "0 ch / day"
+              : `${plan.realisticTarget} ch / day`;
+        }
+
+        if (studyWindowEl) {
+          const exact = plan.rawPace.toFixed(1);
+          studyWindowEl.textContent =
+            plan.chaptersToCover === 0
+              ? "All chapters already reached"
+              : `Exact avg: ${exact} ch across ${plan.studyDays} study day${plan.studyDays === 1 ? "" : "s"}`;
+        }
+
+        if (remainingChaptersEl) {
+          remainingChaptersEl.textContent = `${plan.chaptersToCover} ch`;
+        }
+
+        if (chapterRangeEl) {
+          chapterRangeEl.textContent =
+            plan.chaptersToCover === 0
+              ? `Start ${plan.startChapter} of ${plan.totalChapters}`
+              : `Chapters ${plan.startChapter} through ${plan.totalChapters}`;
+        }
+
+        if (examDateEl) {
+          examDateEl.textContent = plan.examDateLabel;
+        }
+
+        if (bufferSummaryEl) {
+          bufferSummaryEl.textContent = `${plan.bufferDays} buffer day${plan.bufferDays === 1 ? "" : "s"} · ${plan.daysLeft}d total`;
+        }
+
+        if (scheduleEl) {
+          scheduleEl.innerHTML = "";
+          if (!plan.schedule.length) {
+            scheduleEl.innerHTML = '<div class="p2p-empty">No days to display.</div>';
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          plan.schedule.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = item.isBuffer
+              ? "p2p-day-row p2p-day-row--buffer"
+              : "p2p-day-row";
+
+            const dateCol = document.createElement("div");
+            dateCol.className = "p2p-day-date";
+            dateCol.innerHTML = `<span class="p2p-day-num">DAY ${item.dayNumber}</span>${item.dateLabel}`;
+
+            const taskCol = document.createElement("div");
+            taskCol.className = "p2p-day-task";
+            taskCol.textContent = item.task;
+
+            const badgeCol = document.createElement("span");
+            badgeCol.className = "p2p-badge";
+            badgeCol.textContent = item.badge;
+
+            row.append(dateCol, taskCol, badgeCol);
+            fragment.appendChild(row);
+          });
+
+          scheduleEl.appendChild(fragment);
+        }
+      }
+
+      function attachWidget(root) {
+        const update = () => {
+          try {
+            const inputs = readInputs(root);
+            const plan = buildPlan(inputs, new Date());
+            renderPlan(root, plan);
+          } catch (err) {
+            console.error("Panic-to-Plan calculation error:", err);
+          }
+        };
+
+        root.querySelectorAll("[data-p2p-pet-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyPetTheme(root, btn.getAttribute("data-p2p-pet-btn"));
+          });
+        });
+
+        root.querySelectorAll("[data-p2p-input]").forEach((input) => {
+          input.addEventListener("input", update);
+          input.addEventListener("change", update);
+        });
+
+        const resetBtn = root.querySelector("[data-p2p-reset]");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            Object.entries(DEFAULTS).forEach(([key, val]) => {
+              if (key === "pet") return;
+              const input = root.querySelector(`[data-p2p-input="${key}"]`);
+              if (input) input.value = String(val);
+            });
+            applyPetTheme(root, DEFAULTS.pet);
+            update();
+          });
+        }
+
+        applyPetTheme(root, root.getAttribute("data-pet") || DEFAULTS.pet);
+        update();
+      }
+
+      document.querySelectorAll("[data-p2p-root]").forEach(attachWidget);
+    })();
+  </script>
+</body>
+</html>
+```[cite: 6]
+
+If you'd like this synced to a specific pet already chosen on your friend's `Study Buddy` screen—or want to extract this into a React component (`.jsx`) to match `ExamPanicCalculatorPage.jsx`—let me know[cite: 8, 9]!
