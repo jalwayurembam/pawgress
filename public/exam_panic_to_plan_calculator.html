@@ -6,37 +6,39 @@
   <title>Exam Panic-to-Plan Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       Unopinionated Design Tokens (--p2p-*) + Calm Gender-Neutral Pet Themes
+       Unopinionated Design Tokens (--p2p-*) + Illustrated Planner Pet Themes
        ========================================================================= */
     .p2p-widget {
-      --p2p-bg: #faf9f5;
-      --p2p-surface: #f1efe9;
-      --p2p-surface-alt: #e6e3da;
-      --p2p-text: #222629;
-      --p2p-text-muted: #596066;
-      --p2p-border: #dcd8cd;
-      --p2p-border-strong: #b8b2a4;
+      --p2p-bg: #fffdf9;
+      --p2p-surface: #eef3ff;
+      --p2p-surface-alt: #e1e8ff;
+      --p2p-card-pink: #fff0f5;
+      --p2p-card-blue: #eef4ff;
+      --p2p-text: #2c2a42;
+      --p2p-text-muted: #5d597a;
+      --p2p-border: #c5d1f5;
+      --p2p-border-strong: #9aaee6;
 
-      --p2p-accent: #4c6b5c;
-      --p2p-accent-hover: #3b5548;
-      --p2p-accent-soft: #e5ede8;
+      --p2p-accent: #6c79c9;
+      --p2p-accent-hover: #5663b5;
+      --p2p-accent-soft: #e7ebff;
       --p2p-accent-text: #ffffff;
 
-      --p2p-buffer-bg: #f6eed6;
-      --p2p-buffer-border: #cfa956;
-      --p2p-buffer-text: #664d14;
+      --p2p-buffer-bg: #fff0f5;
+      --p2p-buffer-border: #e5a8be;
+      --p2p-buffer-text: #7c3550;
 
-      --p2p-warn-bg: #f9e6e6;
-      --p2p-warn-border: #d98c8c;
-      --p2p-warn-text: #7d2929;
+      --p2p-warn-bg: #ffe9ec;
+      --p2p-warn-border: #e38b98;
+      --p2p-warn-text: #852435;
 
-      --p2p-radius-sm: 8px;
-      --p2p-radius-md: 12px;
-      --p2p-radius-lg: 18px;
+      --p2p-radius-sm: 12px;
+      --p2p-radius-md: 18px;
+      --p2p-radius-lg: 26px;
 
       --p2p-space-1: 4px;
       --p2p-space-2: 8px;
@@ -46,8 +48,10 @@
       --p2p-space-6: 24px;
 
       --p2p-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --p2p-font-display: "Fredoka", "Inter", sans-serif;
+      --p2p-font-hand: "Caveat", cursive, sans-serif;
       --p2p-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --p2p-shadow: 0 6px 20px rgba(34, 38, 41, 0.06), 0 1px 3px rgba(34, 38, 41, 0.04);
+      --p2p-shadow: 0 12px 30px rgba(108, 121, 201, 0.14), 0 3px 8px rgba(44, 42, 66, 0.06);
 
       position: relative;
       font-family: var(--p2p-font-sans);
@@ -55,93 +59,135 @@
       background-color: var(--p2p-bg);
       box-sizing: border-box;
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: var(--p2p-space-6);
-      border: 1px solid var(--p2p-border);
+      border: 3px solid var(--p2p-border);
       border-radius: var(--p2p-radius-lg);
       box-shadow: var(--p2p-shadow);
       overflow: hidden;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Gender-Neutral Pet Palettes */
-    .p2p-widget[data-pet="panda"] {
-      --p2p-bg: #faf9f5;
-      --p2p-surface: #f1f4ef;
-      --p2p-surface-alt: #e4eae0;
-      --p2p-text: #202823;
-      --p2p-text-muted: #546159;
-      --p2p-border: #d4ddd2;
-      --p2p-border-strong: #aab8a8;
-      --p2p-accent: #4c6d58;
-      --p2p-accent-hover: #3b5746;
-      --p2p-accent-soft: #e3ede6;
+    /* Cozy double-frame inner planner border */
+    .p2p-widget::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed var(--p2p-border-strong);
+      border-radius: calc(var(--p2p-radius-lg) - 6px);
+      pointer-events: none;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    /* Pet Themes — each keeps a fresh, lively planner feel */
+    .p2p-widget[data-pet="bunny"] {
+      --p2p-bg: #fffdfe;
+      --p2p-surface: #eef4ff;
+      --p2p-surface-alt: #e1eaff;
+      --p2p-card-pink: #fff0f6;
+      --p2p-card-blue: #eef4ff;
+      --p2p-text: #2c2942;
+      --p2p-text-muted: #5d587a;
+      --p2p-border: #c6d3f7;
+      --p2p-border-strong: #9cb0e8;
+      --p2p-accent: #6c79c9;
+      --p2p-accent-hover: #5562b3;
+      --p2p-accent-soft: #e7ebff;
+      --p2p-buffer-bg: #fff0f6;
+      --p2p-buffer-border: #e6a9c0;
+      --p2p-buffer-text: #7c3550;
     }
 
     .p2p-widget[data-pet="cat"] {
-      --p2p-bg: #faf8f6;
-      --p2p-surface: #f2eff3;
-      --p2p-surface-alt: #e6e1ea;
-      --p2p-text: #27252e;
-      --p2p-text-muted: #5d596b;
-      --p2p-border: #dad6e2;
-      --p2p-border-strong: #b6b0c4;
-      --p2p-accent: #5d648a;
-      --p2p-accent-hover: #495070;
-      --p2p-accent-soft: #e8eaf5;
+      --p2p-bg: #fffbf8;
+      --p2p-surface: #fff1f5;
+      --p2p-surface-alt: #fde2ea;
+      --p2p-card-pink: #fff1f5;
+      --p2p-card-blue: #f3f0ff;
+      --p2p-text: #3a2733;
+      --p2p-text-muted: #75586a;
+      --p2p-border: #eccbd6;
+      --p2p-border-strong: #cfa0b1;
+      --p2p-accent: #c76b8c;
+      --p2p-accent-hover: #ad5374;
+      --p2p-accent-soft: #fce6ee;
+      --p2p-buffer-bg: #eef5ff;
+      --p2p-buffer-border: #a8c3eb;
+      --p2p-buffer-text: #34527d;
     }
 
     .p2p-widget[data-pet="puppy"] {
-      --p2p-bg: #fbf9f4;
-      --p2p-surface: #f5efe4;
-      --p2p-surface-alt: #ebe1cf;
-      --p2p-text: #2d251d;
-      --p2p-text-muted: #665747;
-      --p2p-border: #e1d5c1;
-      --p2p-border-strong: #c2b093;
-      --p2p-accent: #8c6239;
-      --p2p-accent-hover: #704d2c;
-      --p2p-accent-soft: #f5eae0;
+      --p2p-bg: #fffcf6;
+      --p2p-surface: #fdf3e3;
+      --p2p-surface-alt: #fae6c8;
+      --p2p-card-pink: #fff3e3;
+      --p2p-card-blue: #eef6f0;
+      --p2p-text: #36281c;
+      --p2p-text-muted: #705944;
+      --p2p-border: #e7d1b0;
+      --p2p-border-strong: #c8a87b;
+      --p2p-accent: #b37742;
+      --p2p-accent-hover: #965f30;
+      --p2p-accent-soft: #faebd8;
+      --p2p-buffer-bg: #edf7f0;
+      --p2p-buffer-border: #9ec7aa;
+      --p2p-buffer-text: #2f5c3d;
     }
 
-    .p2p-widget[data-pet="bunny"] {
-      --p2p-bg: #f9fafb;
-      --p2p-surface: #eef3f5;
-      --p2p-surface-alt: #e0e8ec;
-      --p2p-text: #1f2a30;
-      --p2p-text-muted: #51626b;
-      --p2p-border: #cfdbe0;
-      --p2p-border-strong: #a7b9c2;
-      --p2p-accent: #476c7d;
-      --p2p-accent-hover: #365563;
-      --p2p-accent-soft: #e2eef3;
+    .p2p-widget[data-pet="panda"] {
+      --p2p-bg: #fcfdf9;
+      --p2p-surface: #eef6f0;
+      --p2p-surface-alt: #e0ede3;
+      --p2p-card-pink: #eef6f0;
+      --p2p-card-blue: #f2f5fc;
+      --p2p-text: #202d24;
+      --p2p-text-muted: #516658;
+      --p2p-border: #c7decb;
+      --p2p-border-strong: #99be9f;
+      --p2p-accent: #4d7c59;
+      --p2p-accent-hover: #3b6346;
+      --p2p-accent-soft: #e2f0e5;
+      --p2p-buffer-bg: #fff6de;
+      --p2p-buffer-border: #e2be6c;
+      --p2p-buffer-text: #6d5113;
     }
 
     .p2p-widget[data-pet="hamster"] {
-      --p2p-bg: #fbf9f5;
-      --p2p-surface: #f6f0e3;
-      --p2p-surface-alt: #ede3cd;
-      --p2p-text: #2e261b;
-      --p2p-text-muted: #695944;
-      --p2p-border: #e3d6bc;
-      --p2p-border-strong: #c4b18d;
-      --p2p-accent: #96682e;
-      --p2p-accent-hover: #785223;
-      --p2p-accent-soft: #f7ecdc;
+      --p2p-bg: #fffcf5;
+      --p2p-surface: #fff3de;
+      --p2p-surface-alt: #fce6c2;
+      --p2p-card-pink: #fff3de;
+      --p2p-card-blue: #fff0f4;
+      --p2p-text: #382718;
+      --p2p-text-muted: #735840;
+      --p2p-border: #e8cfa8;
+      --p2p-border-strong: #c9a46e;
+      --p2p-accent: #bd762e;
+      --p2p-accent-hover: #9e5f20;
+      --p2p-accent-soft: #fcead2;
+      --p2p-buffer-bg: #eef7f4;
+      --p2p-buffer-border: #9ac9ba;
+      --p2p-buffer-text: #2d5c4e;
     }
 
     .p2p-widget[data-pet="sloth"] {
-      --p2p-bg: #f9faf7;
-      --p2p-surface: #eef2eb;
-      --p2p-surface-alt: #e1e8dc;
-      --p2p-text: #232b24;
-      --p2p-text-muted: #556357;
-      --p2p-border: #d2dcd0;
-      --p2p-border-strong: #a8b8a6;
-      --p2p-accent: #556e57;
-      --p2p-accent-hover: #425743;
-      --p2p-accent-soft: #e4ede5;
+      --p2p-bg: #fafcf9;
+      --p2p-surface: #edf4ee;
+      --p2p-surface-alt: #deeadf;
+      --p2p-card-pink: #edf4ee;
+      --p2p-card-blue: #eef4fc;
+      --p2p-text: #222c25;
+      --p2p-text-muted: #536458;
+      --p2p-border: #c8dacb;
+      --p2p-border-strong: #9cb8a1;
+      --p2p-accent: #52755b;
+      --p2p-accent-hover: #3f5d47;
+      --p2p-accent-soft: #e3efe6;
+      --p2p-buffer-bg: #f6effc;
+      --p2p-buffer-border: #c7aee0;
+      --p2p-buffer-text: #593b75;
     }
 
     .p2p-widget *,
@@ -153,72 +199,93 @@
     .p2p-page-shell {
       min-height: 100vh;
       padding: var(--p2p-space-5) var(--p2p-space-4);
-      background-color: #efede6;
-      background-image: linear-gradient(to bottom, rgba(34, 38, 41, 0.025) 1px, transparent 1px);
-      background-size: 100% 28px;
+      background-color: #dce4fa;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.75) 0, transparent 22%),
+        radial-gradient(circle at 88% 18%, rgba(255, 224, 236, 0.65) 0, transparent 24%),
+        radial-gradient(circle at 20% 85%, rgba(214, 242, 224, 0.65) 0, transparent 24%),
+        linear-gradient(180deg, #e3e9fc 0%, #f5effa 100%);
       display: flex;
       align-items: flex-start;
       justify-content: center;
     }
 
-    /* Subtle corner botanical & book accents */
-    .p2p-decor {
-      position: absolute;
-      pointer-events: none;
-      opacity: 0.72;
-      z-index: 0;
-    }
-
-    .p2p-decor--top-right {
-      top: 10px;
-      right: 14px;
-    }
-
-    .p2p-decor--bottom-left {
-      bottom: 10px;
-      left: 14px;
-    }
-
-    .p2p-widget > :not(.p2p-decor) {
+    .p2p-widget > *:not(.p2p-sticker-layer) {
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* Header */
+    /* Decorative Sticker Layer (clouds, stars, flowers, books, leaves) */
+    .p2p-sticker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .p2p-sticker {
+      position: absolute;
+      filter: drop-shadow(0 3px 6px rgba(44, 42, 66, 0.08));
+    }
+
+    .p2p-sticker--cloud-tl { top: 12px; left: 16px; }
+    .p2p-sticker--stars-tr { top: 14px; right: 18px; }
+    .p2p-sticker--books-br { bottom: 14px; right: 18px; }
+    .p2p-sticker--leaf-bl { bottom: 16px; left: 18px; }
+
+    /* Top Planner Banner & Pet Switcher */
     .p2p-header {
       margin-bottom: var(--p2p-space-4);
       padding-bottom: var(--p2p-space-4);
-      border-bottom: 1px solid var(--p2p-border);
+      border-bottom: 2px dashed var(--p2p-border-strong);
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: var(--p2p-space-3);
+      gap: var(--p2p-space-4);
     }
 
     .p2p-brand-row {
       display: flex;
       align-items: center;
-      gap: var(--p2p-space-3);
+      gap: var(--p2p-space-4);
     }
 
-    .p2p-pet-mascot {
-      width: 58px;
-      height: 58px;
+    .p2p-pet-stage {
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
-      border-radius: var(--p2p-radius-md);
-      background-color: var(--p2p-surface);
-      border: 1px solid var(--p2p-border-strong);
+      border-radius: 22px;
+      background: linear-gradient(160deg, var(--p2p-surface) 0%, var(--p2p-card-pink) 100%);
+      border: 2.5px solid var(--p2p-border-strong);
+      box-shadow: 0 6px 14px rgba(44, 42, 66, 0.08);
       display: grid;
       place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .p2p-pet-stage:hover {
+      transform: translateY(-2px) rotate(-1.5deg);
+    }
+
+    .p2p-kicker {
+      display: inline-block;
+      font-family: var(--p2p-font-hand);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--p2p-accent);
+      line-height: 1;
+      margin-bottom: 2px;
     }
 
     .p2p-title {
-      margin: 0 0 var(--p2p-space-1) 0;
-      font-size: 1.375rem;
-      line-height: 1.25;
+      margin: 0 0 4px 0;
+      font-family: var(--p2p-font-display);
+      font-size: 1.55rem;
+      line-height: 1.15;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
     .p2p-subtitle {
@@ -230,54 +297,63 @@
 
     .p2p-header-actions {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-end;
       gap: var(--p2p-space-2);
+    }
+
+    @media (max-width: 720px) {
+      .p2p-header-actions {
+        align-items: flex-start;
+        width: 100%;
+      }
     }
 
     .p2p-pet-switcher {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
       background-color: var(--p2p-surface);
-      padding: 4px;
-      border-radius: var(--p2p-radius-sm);
-      border: 1px solid var(--p2p-border);
+      padding: 6px;
+      border-radius: 16px;
+      border: 2px solid var(--p2p-border);
     }
 
     .p2p-pet-btn {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
+      font-family: var(--p2p-font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      background-color: var(--p2p-bg);
       color: var(--p2p-text-muted);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .p2p-pet-btn:hover {
       color: var(--p2p-text);
-      background-color: var(--p2p-surface-alt);
+      border-color: var(--p2p-border-strong);
+      transform: translateY(-1px);
     }
 
     .p2p-pet-btn.is-active {
       background-color: var(--p2p-accent);
       color: var(--p2p-accent-text);
-      font-weight: 600;
+      border-color: var(--p2p-accent);
+      box-shadow: 0 3px 8px rgba(44, 42, 66, 0.14);
     }
 
     .p2p-reset-btn {
       font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
       color: var(--p2p-text-muted);
       background-color: var(--p2p-surface);
-      border: 1px solid var(--p2p-border-strong);
-      border-radius: var(--p2p-radius-sm);
+      border: 1.5px solid var(--p2p-border-strong);
+      border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
@@ -287,32 +363,89 @@
       color: var(--p2p-text);
     }
 
-    /* Calm Desk Note */
-    .p2p-note-banner {
+    /* Sticky Note + Pet Scene Strip */
+    .p2p-planner-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: var(--p2p-space-4);
+      margin-bottom: var(--p2p-space-5);
+    }
+
+    @media (max-width: 720px) {
+      .p2p-planner-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p2p-sticky-note {
+      position: relative;
+      background: linear-gradient(135deg, var(--p2p-card-pink) 0%, var(--p2p-bg) 100%);
+      border: 2px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-md);
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(44, 42, 66, 0.05);
+    }
+
+    .p2p-sticky-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--p2p-space-3);
-      padding: 10px 14px;
-      margin-bottom: var(--p2p-space-5);
-      background-color: var(--p2p-surface);
-      border-left: 3px solid var(--p2p-accent);
-      border-radius: var(--p2p-radius-sm);
-      font-size: 0.84rem;
-      color: var(--p2p-text-muted);
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .p2p-note-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
+    .p2p-sticky-label {
+      font-family: var(--p2p-font-hand);
+      font-size: 1.3rem;
+      font-weight: 700;
       color: var(--p2p-accent);
-      background-color: var(--p2p-accent-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
-    /* Form / Inputs Grid */
+    .p2p-pet-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--p2p-accent-soft);
+      color: var(--p2p-accent);
+      border: 1px solid var(--p2p-border);
+    }
+
+    .p2p-sticky-quote {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--p2p-text);
+    }
+
+    .p2p-desk-card {
+      background-color: var(--p2p-surface);
+      border: 2px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .p2p-desk-title {
+      font-family: var(--p2p-font-display);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--p2p-text);
+      margin-bottom: 3px;
+    }
+
+    .p2p-desk-sub {
+      font-size: 0.78rem;
+      color: var(--p2p-text-muted);
+      line-height: 1.35;
+    }
+
+    /* Form / Inputs Grid styled like cute planner boxes */
     .p2p-form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -328,21 +461,27 @@
       .p2p-form-grid {
         grid-template-columns: 1fr;
       }
-      .p2p-note-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
 
     .p2p-field {
       display: flex;
       flex-direction: column;
-      gap: var(--p2p-space-1);
+      gap: 6px;
+      background-color: var(--p2p-surface);
+      border: 2px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-md);
+      padding: 12px 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .p2p-field:focus-within {
+      border-color: var(--p2p-accent);
+      transform: translateY(-1px);
     }
 
     .p2p-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--p2p-text);
       display: flex;
       justify-content: space-between;
@@ -351,28 +490,27 @@
     }
 
     .p2p-hint {
-      font-size: 0.75rem;
-      font-weight: 400;
+      font-size: 0.74rem;
+      font-weight: 500;
       color: var(--p2p-text-muted);
     }
 
     .p2p-input {
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-family: var(--p2p-font-display);
+      font-size: 1rem;
+      font-weight: 600;
       color: var(--p2p-text);
-      background-color: var(--p2p-surface);
-      border: 1px solid var(--p2p-border-strong);
+      background-color: var(--p2p-bg);
+      border: 1.5px solid var(--p2p-border-strong);
       border-radius: var(--p2p-radius-sm);
-      padding: 10px 12px;
+      padding: 9px 12px;
       width: 100%;
       min-height: 42px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .p2p-input:focus {
       outline: none;
-      background-color: var(--p2p-bg);
       border-color: var(--p2p-accent);
       box-shadow: 0 0 0 3px var(--p2p-accent-soft);
     }
@@ -385,7 +523,7 @@
       border-radius: var(--p2p-radius-sm);
       font-size: 0.85rem;
       line-height: 1.45;
-      border: 1px solid var(--p2p-warn-border);
+      border: 1.5px solid var(--p2p-warn-border);
       background-color: var(--p2p-warn-bg);
       color: var(--p2p-warn-text);
     }
@@ -415,23 +553,25 @@
     }
 
     .p2p-stat {
-      background-color: var(--p2p-surface);
-      border: 1px solid var(--p2p-border);
+      background: linear-gradient(180deg, var(--p2p-bg) 0%, var(--p2p-surface) 100%);
+      border: 2px solid var(--p2p-border);
       border-radius: var(--p2p-radius-md);
       padding: var(--p2p-space-4);
+      box-shadow: 0 4px 10px rgba(44, 42, 66, 0.04);
     }
 
     .p2p-stat-label {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--p2p-text-muted);
-      margin-bottom: var(--p2p-space-1);
+      letter-spacing: 0.05em;
+      color: var(--p2p-accent);
+      margin-bottom: 4px;
     }
 
     .p2p-stat-value {
-      font-size: 1.35rem;
+      font-family: var(--p2p-font-display);
+      font-size: 1.4rem;
       font-weight: 700;
       line-height: 1.2;
       color: var(--p2p-text);
@@ -440,7 +580,7 @@
     .p2p-stat-sub {
       font-size: 0.78rem;
       color: var(--p2p-text-muted);
-      margin-top: var(--p2p-space-1);
+      margin-top: 4px;
     }
 
     /* Schedule Header & Legend */
@@ -455,8 +595,10 @@
 
     .p2p-section-title {
       margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
+      font-family: var(--p2p-font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--p2p-text);
     }
 
     .p2p-legend {
@@ -465,6 +607,7 @@
       align-items: center;
       gap: var(--p2p-space-3);
       font-size: 0.78rem;
+      font-weight: 500;
       color: var(--p2p-text-muted);
     }
 
@@ -475,10 +618,10 @@
     }
 
     .p2p-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      border: 1px solid var(--p2p-border-strong);
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid var(--p2p-border-strong);
       background-color: var(--p2p-bg);
     }
 
@@ -491,22 +634,27 @@
     .p2p-schedule {
       display: flex;
       flex-direction: column;
-      gap: var(--p2p-space-2);
+      gap: 10px;
       max-height: 460px;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 4px;
     }
 
     .p2p-day-row {
       display: grid;
-      grid-template-columns: 148px 1fr auto;
+      grid-template-columns: 152px 1fr auto;
       align-items: center;
       gap: var(--p2p-space-3);
-      padding: var(--p2p-space-3) var(--p2p-space-4);
-      border: 1px solid var(--p2p-border);
-      border-radius: var(--p2p-radius-sm);
+      padding: 12px 16px;
+      border: 2px solid var(--p2p-border);
+      border-radius: var(--p2p-radius-md);
       background-color: var(--p2p-bg);
-      transition: background-color 0.12s ease;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .p2p-day-row:hover {
+      border-color: var(--p2p-accent);
+      transform: translateX(2px);
     }
 
     @media (max-width: 600px) {
@@ -523,32 +671,34 @@
     }
 
     .p2p-day-date {
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .p2p-day-num {
       display: block;
       font-family: var(--p2p-font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
+      font-size: 0.7rem;
+      font-weight: 600;
       opacity: 0.75;
     }
 
     .p2p-day-task {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
     }
 
     .p2p-badge {
-      font-size: 0.72rem;
+      font-family: var(--p2p-font-display);
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       justify-self: start;
       background-color: var(--p2p-accent-soft);
       color: var(--p2p-accent);
+      border: 1px solid var(--p2p-border);
     }
 
     @media (min-width: 601px) {
@@ -558,7 +708,7 @@
     }
 
     .p2p-day-row--buffer .p2p-badge {
-      background-color: rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.85);
       color: var(--p2p-buffer-text);
       border: 1px solid var(--p2p-buffer-border);
     }
@@ -568,7 +718,7 @@
       padding: var(--p2p-space-6);
       color: var(--p2p-text-muted);
       font-size: 0.9rem;
-      border: 1px dashed var(--p2p-border-strong);
+      border: 2px dashed var(--p2p-border-strong);
       border-radius: var(--p2p-radius-md);
     }
   </style>
@@ -578,31 +728,48 @@
     <!-- Scoped root container (.p2p-widget) for clean embedding/merging -->
     <section
       class="p2p-widget"
-      data-pet="panda"
+      data-pet="bunny"
       aria-label="Exam Panic-to-Plan Calculator"
       data-p2p-root
     >
-      <!-- Subtle Books & Leaf Sprig Decoration (Top-Right) -->
-      <svg class="p2p-decor p2p-decor--top-right" width="84" height="44" viewBox="0 0 84 44" fill="none" aria-hidden="true">
-        <rect x="6" y="24" width="34" height="8" rx="2" fill="#cfd9cf" stroke="#556658" stroke-width="1.4"/>
-        <rect x="10" y="16" width="28" height="8" rx="2" fill="#dce4dc" stroke="#556658" stroke-width="1.4"/>
-        <path d="M54 28C54 17 64 10 76 10C75 21 67 28 54 28Z" fill="#a8c2a9" stroke="#4c6d58" stroke-width="1.4"/>
-        <path d="M54 28L71 14" stroke="#4c6d58" stroke-width="1.3" stroke-linecap="round"/>
-      </svg>
+      <!-- Illustrated Planner Stickers: Clouds, Stars, Stacked Books & Leaf Sprig -->
+      <div class="p2p-sticker-layer" aria-hidden="true">
+        <svg class="p2p-sticker p2p-sticker--cloud-tl" width="76" height="40" viewBox="0 0 76 40" fill="none">
+          <path d="M18 33H58C64.6 33 70 28.2 70 22.3C70 16.9 65.7 12.4 60.1 11.7C58.2 6.8 53.2 3.5 47.4 3.5C41.8 3.5 37 6.6 34.8 11.1C33.2 10.4 31.4 10 29.5 10C23.4 10 18.4 14.5 17.8 20.3C12.8 21.1 9 25.1 9 29.8C9 31.6 13 33 18 33Z" fill="#ffffff" stroke="#8aa0d8" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="2.2" fill="#f7b9ce"/>
+          <circle cx="52" cy="23" r="2.2" fill="#f7b9ce"/>
+        </svg>
 
-      <!-- Subtle Leaf Sprig Decoration (Bottom-Left) -->
-      <svg class="p2p-decor p2p-decor--bottom-left" width="64" height="32" viewBox="0 0 64 32" fill="none" aria-hidden="true">
-        <path d="M8 24C14 12 26 8 38 10C31 19 21 24 8 24Z" fill="#b7ccb8" stroke="#4c6d58" stroke-width="1.3"/>
-        <path d="M8 24L33 13" stroke="#4c6d58" stroke-width="1.2" stroke-linecap="round"/>
-      </svg>
+        <svg class="p2p-sticker p2p-sticker--stars-tr" width="74" height="44" viewBox="0 0 74 44" fill="none">
+          <path d="M20 7L22.6 13.4L29.5 14L24.2 18.5L25.8 25.3L20 21.6L14.2 25.3L15.8 18.5L10.5 14L17.4 13.4L20 7Z" fill="#ffe28a" stroke="#b88e2e" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M52 14L53.7 18.2L58.2 18.6L54.8 21.5L55.8 26L52 23.6L48.2 26L49.2 21.5L45.8 18.6L50.3 18.2L52 14Z" fill="#ffd1e3" stroke="#b56c89" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="36" cy="11" r="2.5" fill="#9eb5ed"/>
+          <circle cx="62" cy="31" r="2.2" fill="#9fd4b0"/>
+        </svg>
+
+        <svg class="p2p-sticker p2p-sticker--books-br" width="84" height="46" viewBox="0 0 84 46" fill="none">
+          <rect x="12" y="28" width="54" height="10" rx="3" fill="#ffd9e6" stroke="#8c586d" stroke-width="1.8"/>
+          <rect x="17" y="18" width="46" height="10" rx="3" fill="#dce6ff" stroke="#5b6d9e" stroke-width="1.8"/>
+          <rect x="22" y="9" width="38" height="9" rx="3" fill="#d9f0df" stroke="#4d7558" stroke-width="1.8"/>
+          <line x="24" y1="23" x2="54" y2="23" stroke="#5b6d9e" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="p2p-sticker p2p-sticker--leaf-bl" width="76" height="42" viewBox="0 0 76 42" fill="none">
+          <path d="M10 32C18 15 35 9 54 11C45 25 30 33 10 32Z" fill="#bfe3c8" stroke="#487354" stroke-width="1.8"/>
+          <path d="M10 32L47 15" stroke="#487354" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M24 25L22 18" stroke="#487354" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M35 20L33 14" stroke="#487354" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
 
       <header class="p2p-header">
         <div class="p2p-brand-row">
-          <div class="p2p-pet-mascot" data-p2p-pet-mascot aria-hidden="true"></div>
+          <div class="p2p-pet-stage" data-p2p-pet-mascot aria-hidden="true"></div>
           <div>
+            <span class="p2p-kicker" data-p2p-pet-kicker>Plan today, achieve tomorrow</span>
             <h1 class="p2p-title">Exam Panic-to-Plan Calculator</h1>
             <p class="p2p-subtitle">
-              Turn remaining days and chapters into a steady daily target with built-in revision buffer days.
+              Turn remaining days and chapters into a calm daily plan with built-in revision buffer days.
             </p>
           </div>
         </div>
@@ -611,8 +778,8 @@
           <div class="p2p-pet-switcher" role="group" aria-label="Choose your study pet">
             <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="cat">Cat</button>
             <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="puppy">Puppy</button>
-            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="bunny">Bunny</button>
-            <button type="button" class="p2p-pet-btn is-active" data-p2p-pet-btn="panda">Panda</button>
+            <button type="button" class="p2p-pet-btn is-active" data-p2p-pet-btn="bunny">Bunny</button>
+            <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="panda">Panda</button>
             <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="hamster">Hamster</button>
             <button type="button" class="p2p-pet-btn" data-p2p-pet-btn="sloth">Sloth</button>
           </div>
@@ -620,9 +787,25 @@
         </div>
       </header>
 
-      <div class="p2p-note-banner">
-        <span data-p2p-pet-quote>Steady focus beats cramming — clear the desk, pick one chapter, and take regular breaks.</span>
-        <span class="p2p-note-tag" data-p2p-pet-tag>Panda · Steady Focus</span>
+      <!-- Sticky Encouragement Note + Pet Desk Companion -->
+      <div class="p2p-planner-strip">
+        <div class="p2p-sticky-note">
+          <div class="p2p-sticky-top">
+            <span class="p2p-sticky-label" data-p2p-pet-heading>Study Buddy Note</span>
+            <span class="p2p-pet-pill" data-p2p-pet-tag>Bunny · Soft & Steady</span>
+          </div>
+          <p class="p2p-sticky-quote" data-p2p-pet-quote>
+            Small steps every day lead to big results — take a deep breath and start with today's gentle target.
+          </p>
+        </div>
+
+        <div class="p2p-desk-card">
+          <div>
+            <div class="p2p-desk-title" data-p2p-desk-title>Cozy Desk Check</div>
+            <div class="p2p-desk-sub" data-p2p-desk-sub>Water bottle ready, notebook open, zero rush.</div>
+          </div>
+          <div data-p2p-pet-prop aria-hidden="true"></div>
+        </div>
       </div>
 
       <!-- User Inputs -->
@@ -739,7 +922,8 @@
 
   <script>
     /**
-     * Exam Panic-to-Plan Calculator + Gender-Neutral Study Pet Themes
+     * Exam Panic-to-Plan Calculator + Illustrated Pet Planner Themes
+     * Original schedule logic and [data-p2p-*] hooks preserved intact.
      */
     (function initPanicToPlanCalculator() {
       const DEFAULTS = Object.freeze({
@@ -747,99 +931,187 @@
         totalChapters: 12,
         bufferDays: 2,
         startChapter: 1,
-        pet: "panda"
+        pet: "bunny"
       });
 
       const PET_THEMES = Object.freeze({
         cat: {
-          tag: "Cat · Quiet Desk",
-          quote: "Quiet sessions add up — read through your notes at a calm, unhurried pace.",
+          kicker: "Purr-fectly paced study time",
+          heading: "Cat's Quiet Corner",
+          tag: "Cat · Cozy Whiskers",
+          quote: "Quiet sessions add up — curl up with one chapter at a time and keep your notes neat.",
+          deskTitle: "Warm Tea & Notes",
+          deskSub: "Soft focus, gentle breaks, zero panic.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18H34V38C34 39.7 32.7 41 31 41H13C11.3 41 10 39.7 10 38V18Z" fill="#ffffff" stroke="#c76b8c" stroke-width="2"/>
+              <path d="M34 22H38C40.2 22 42 23.8 42 26V28C42 30.2 40.2 32 38 32H34" stroke="#c76b8c" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 13C16 10 18 9 18 7" stroke="#c76b8c" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M24 14C24 11 26 10 26 8" stroke="#c76b8c" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="22" cy="29" r="5" fill="#ffd9e6"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 22L14 11L21 18" fill="#d5d1de" stroke="#27252e" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M36 22L34 11L27 18" fill="#d5d1de" stroke="#27252e" stroke-width="2" stroke-linejoin="round"/>
-              <ellipse cx="24" cy="28" rx="14" ry="11.5" fill="#f7f5fa" stroke="#27252e" stroke-width="2"/>
-              <circle cx="19.5" cy="27" r="2" fill="#27252e"/>
-              <circle cx="28.5" cy="27" r="2" fill="#27252e"/>
-              <path d="M22.5 31L25.5 31L24 32.6L22.5 31Z" fill="#5d648a"/>
-              <path d="M21.5 34.5C22.7 35.5 23.5 35.2 24 34.3C24.5 35.2 25.3 35.5 26.5 34.5" stroke="#27252e" stroke-width="1.8" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="56" cy="15" r="3" fill="#ffd166"/>
+              <path d="M16 33L19 15L31 26" fill="#ffd8e5" stroke="#3a2733" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M56 33L53 15L41 26" fill="#ffd8e5" stroke="#3a2733" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="36" cy="42" rx="22" ry="18" fill="#fff9fb" stroke="#3a2733" stroke-width="2.4"/>
+              <circle cx="28" cy="40" r="3.2" fill="#3a2733"/>
+              <circle cx="44" cy="40" r="3.2" fill="#3a2733"/>
+              <circle cx="29" cy="39" r="1.1" fill="#ffffff"/>
+              <circle cx="45" cy="39" r="1.1" fill="#ffffff"/>
+              <ellipse cx="22.5" cy="44" rx="4" ry="2.4" fill="#ffbdd2"/>
+              <ellipse cx="49.5" cy="44" rx="4" ry="2.4" fill="#ffbdd2"/>
+              <path d="M33.5 46L38.5 46L36 48.8L33.5 46Z" fill="#e06d95"/>
+              <path d="M31 51.5C32.8 53.2 34.4 52.8 36 51C37.6 52.8 39.2 53.2 41 51.5" stroke="#3a2733" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 42H19M12 47H19M53 42H60M53 47H60" stroke="#75586a" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
           `
         },
         puppy: {
-          tag: "Puppy · Consistent Pace",
-          quote: "Show up for today's block, check off the task, and keep momentum rolling.",
+          kicker: "Tail-wagging study consistency",
+          heading: "Puppy's Cheer Desk",
+          tag: "Puppy · Loyal Pace",
+          quote: "Every finished study block earns a happy tail wag — stay steady and you've got this!",
+          deskTitle: "Study Treat & Pencil",
+          deskSub: "One step at a time, cheerful & focused.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 14L36 38" stroke="#b37742" stroke-width="5" stroke-linecap="round"/>
+              <path d="M33 35L39 41" stroke="#f5b8c8" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="36" cy="14" r="6" fill="#ffe28a" stroke="#b37742" stroke-width="1.8"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="11" cy="25" rx="4.2" ry="8.5" transform="rotate(14 11 25)" fill="#c79f72" stroke="#2d251d" stroke-width="2"/>
-              <ellipse cx="37" cy="25" rx="4.2" ry="8.5" transform="rotate(-14 37 25)" fill="#c79f72" stroke="#2d251d" stroke-width="2"/>
-              <ellipse cx="24" cy="27" rx="13.5" ry="11.5" fill="#ead4b5" stroke="#2d251d" stroke-width="2"/>
-              <circle cx="19.5" cy="26" r="2" fill="#2d251d"/>
-              <circle cx="28.5" cy="26" r="2" fill="#2d251d"/>
-              <ellipse cx="24" cy="30.5" rx="2.6" ry="1.9" fill="#2d251d"/>
-              <path d="M21 34.5C22.4 35.8 25.6 35.8 27 34.5" stroke="#2d251d" stroke-width="1.9" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M55 13L57 17L61 19L57 21L55 25L53 21L49 19L53 17L55 13Z" fill="#ffd166" stroke="#8a5a2b" stroke-width="1.3"/>
+              <ellipse cx="15.5" cy="39" rx="6.5" ry="13.5" transform="rotate(14 15.5 39)" fill="#cfa06b" stroke="#36281c" stroke-width="2.3"/>
+              <ellipse cx="56.5" cy="39" rx="6.5" ry="13.5" transform="rotate(-14 56.5 39)" fill="#cfa06b" stroke="#36281c" stroke-width="2.3"/>
+              <ellipse cx="36" cy="41" rx="20.5" ry="18" fill="#f7e2c1" stroke="#36281c" stroke-width="2.4"/>
+              <circle cx="29" cy="39" r="3.2" fill="#36281c"/>
+              <circle cx="43" cy="39" r="3.2" fill="#36281c"/>
+              <circle cx="30" cy="38" r="1.1" fill="#ffffff"/>
+              <circle cx="44" cy="38" r="1.1" fill="#ffffff"/>
+              <ellipse cx="36" cy="45.5" rx="4.2" ry="3" fill="#36281c"/>
+              <path d="M31.5 51C33.8 53.5 38.2 53.5 40.5 51" stroke="#36281c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M33.5 52.8C33.5 55.8 38.5 55.8 38.5 52.8" fill="#ff9eb5" stroke="#36281c" stroke-width="1.8"/>
             </svg>
           `
         },
         bunny: {
-          tag: "Bunny · Clear Routine",
-          quote: "A simple daily plan takes the guesswork out of studying — stick to the schedule.",
+          kicker: "Plan today, achieve tomorrow",
+          heading: "Bunny's Cloud Planner",
+          tag: "Bunny · Soft & Steady",
+          quote: "Small steps every day lead to big results — hop gently through your chapters and save room to revise.",
+          deskTitle: "Cloud & Star Notes",
+          deskSub: "Calm planner energy, no last-minute rush.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 32H37C40.9 32 44 29 44 25.2C44 21.8 41.4 19 38 18.5C36.8 15.3 33.6 13 29.9 13C26.3 13 23.2 15 21.8 18C20.7 17.5 19.6 17.2 18.4 17.2C14.5 17.2 11.3 20.1 10.9 23.8C7.7 24.3 5.2 26.9 5.2 30C5.2 31.1 7.8 32 11 32Z" fill="#ffffff" stroke="#6c79c9" stroke-width="2"/>
+              <path d="M36 10L37.2 13L40.2 14.2L37.2 15.4L36 18.4L34.8 15.4L31.8 14.2L34.8 13L36 10Z" fill="#ffd166"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="19" cy="13.5" rx="3.4" ry="9" fill="#e6eff3" stroke="#1f2a30" stroke-width="2"/>
-              <ellipse cx="29" cy="13.5" rx="3.4" ry="9" fill="#e6eff3" stroke="#1f2a30" stroke-width="2"/>
-              <ellipse cx="24" cy="29" rx="13" ry="10.5" fill="#f7fafc" stroke="#1f2a30" stroke-width="2"/>
-              <circle cx="19.5" cy="28" r="2" fill="#1f2a30"/>
-              <circle cx="28.5" cy="28" r="2" fill="#1f2a30"/>
-              <circle cx="24" cy="31.5" r="1.7" fill="#476c7d"/>
-              <path d="M21.5 34.5C22.7 35.4 23.5 35.1 24 34.2C24.5 35.1 25.3 35.4 26.5 34.5" stroke="#1f2a30" stroke-width="1.8" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="27.5" cy="20.5" rx="5.5" ry="14.5" fill="#eef4ff" stroke="#2c2942" stroke-width="2.3"/>
+              <ellipse cx="44.5" cy="20.5" rx="5.5" ry="14.5" fill="#eef4ff" stroke="#2c2942" stroke-width="2.3"/>
+              <ellipse cx="27.5" cy="21" rx="2.4" ry="9.5" fill="#ffd4e5"/>
+              <ellipse cx="44.5" cy="21" rx="2.4" ry="9.5" fill="#ffd4e5"/>
+              <ellipse cx="36" cy="43.5" rx="20.5" ry="16.5" fill="#ffffff" stroke="#2c2942" stroke-width="2.4"/>
+              <circle cx="29" cy="42" r="3.1" fill="#2c2942"/>
+              <circle cx="43" cy="42" r="3.1" fill="#2c2942"/>
+              <circle cx="30" cy="41" r="1.1" fill="#ffffff"/>
+              <circle cx="44" cy="41" r="1.1" fill="#ffffff"/>
+              <ellipse cx="23.5" cy="45.5" rx="3.8" ry="2.2" fill="#ffc2d9"/>
+              <ellipse cx="48.5" cy="45.5" rx="3.8" ry="2.2" fill="#ffc2d9"/>
+              <circle cx="36" cy="47" r="2.6" fill="#e67ea6"/>
+              <path d="M32.5 51.5C34.1 53 35.2 52.6 36 51.3C36.8 52.6 37.9 53 39.5 51.5" stroke="#2c2942" stroke-width="2.1" stroke-linecap="round"/>
             </svg>
           `
         },
         panda: {
-          tag: "Panda · Steady Focus",
-          quote: "Steady focus beats cramming — clear the desk, pick one chapter, and take regular breaks.",
+          kicker: "Calm & steady — long focus mode",
+          heading: "Panda's Bamboo Desk",
+          tag: "Panda · Calm & Steady",
+          quote: "Calm and steady wins the long stretch — read each topic clearly and protect your buffer days.",
+          deskTitle: "Bamboo & Leaf Break",
+          deskSub: "Grounded pacing, clear mind, steady progress.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 40L21 10" stroke="#4d7c59" stroke-width="4" stroke-linecap="round"/>
+              <path d="M20 22C12 18 10 12 10 12C16 12 20 16 20 22Z" fill="#95cca3" stroke="#3b6346" stroke-width="1.6"/>
+              <path d="M21 17C29 14 33 9 33 9C27 9 22 12 21 17Z" fill="#95cca3" stroke="#3b6346" stroke-width="1.6"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12.5" cy="13.5" r="5.5" fill="#202823"/>
-              <circle cx="35.5" cy="13.5" r="5.5" fill="#202823"/>
-              <ellipse cx="24" cy="27" rx="14.5" ry="12" fill="#ffffff" stroke="#202823" stroke-width="2"/>
-              <ellipse cx="18.8" cy="26.5" rx="3.5" ry="4.3" transform="rotate(-12 18.8 26.5)" fill="#202823"/>
-              <ellipse cx="29.2" cy="26.5" rx="3.5" ry="4.3" transform="rotate(12 29.2 26.5)" fill="#202823"/>
-              <circle cx="19.2" cy="25.6" r="1.2" fill="#ffffff"/>
-              <circle cx="28.8" cy="25.6" r="1.2" fill="#ffffff"/>
-              <ellipse cx="24" cy="31" rx="2.2" ry="1.5" fill="#202823"/>
-              <path d="M21 34.5C22.3 35.8 25.7 35.8 27 34.5" stroke="#202823" stroke-width="1.9" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="19" cy="21" r="8.5" fill="#202d24"/>
+              <circle cx="53" cy="21" r="8.5" fill="#202d24"/>
+              <ellipse cx="36" cy="42" rx="21.5" ry="17.5" fill="#ffffff" stroke="#202d24" stroke-width="2.4"/>
+              <ellipse cx="28.2" cy="41" rx="5.2" ry="6.4" transform="rotate(-14 28.2 41)" fill="#202d24"/>
+              <ellipse cx="43.8" cy="41" rx="5.2" ry="6.4" transform="rotate(14 43.8 41)" fill="#202d24"/>
+              <circle cx="29" cy="39.5" r="1.8" fill="#ffffff"/>
+              <circle cx="43" cy="39.5" r="1.8" fill="#ffffff"/>
+              <ellipse cx="22.5" cy="46" rx="3.6" ry="2.2" fill="#c8e6cf"/>
+              <ellipse cx="49.5" cy="46" rx="3.6" ry="2.2" fill="#c8e6cf"/>
+              <ellipse cx="36" cy="47.5" rx="3.3" ry="2.2" fill="#202d24"/>
+              <path d="M31.5 52.5C33.5 54.5 38.5 54.5 40.5 52.5" stroke="#202d24" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           `
         },
         hamster: {
+          kicker: "Tiny but mighty daily reps",
+          heading: "Hamster's Cozy Wheel",
           tag: "Hamster · Daily Reps",
-          quote: "Small daily reps keep stress low — finish today's pages and leave tomorrow's for tomorrow.",
+          quote: "Tiny but mighty — consistent daily reps turn a mountain of chapters into easy bites.",
+          deskTitle: "Snack & Study Loop",
+          deskSub: "Short bursts, quick wins, keep rolling.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="15" stroke="#bd762e" stroke-width="2.2" stroke-dasharray="4 3"/>
+              <circle cx="24" cy="24" r="4" fill="#ffe28a" stroke="#bd762e" stroke-width="1.8"/>
+              <path d="M24 9V39M9 24H39" stroke="#d9a366" stroke-width="1.4"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12.5" cy="16.5" r="4.8" fill="#d9b482" stroke="#2e261b" stroke-width="2"/>
-              <circle cx="35.5" cy="16.5" r="4.8" fill="#d9b482" stroke="#2e261b" stroke-width="2"/>
-              <ellipse cx="24" cy="28" rx="14" ry="11.5" fill="#f3dfc0" stroke="#2e261b" stroke-width="2"/>
-              <circle cx="19.5" cy="27" r="2" fill="#2e261b"/>
-              <circle cx="28.5" cy="27" r="2" fill="#2e261b"/>
-              <circle cx="24" cy="30.5" r="1.8" fill="#96682e"/>
-              <path d="M21.5 34C22.6 35 23.5 34.8 24 34C24.5 34.8 25.4 35 26.5 34" stroke="#2e261b" stroke-width="1.8" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="19.5" cy="25.5" r="7.2" fill="#e6be88" stroke="#382718" stroke-width="2.3"/>
+              <circle cx="52.5" cy="25.5" r="7.2" fill="#e6be88" stroke="#382718" stroke-width="2.3"/>
+              <ellipse cx="36" cy="42.5" rx="21" ry="17" fill="#fae5c3" stroke="#382718" stroke-width="2.4"/>
+              <circle cx="29" cy="40.5" r="3.1" fill="#382718"/>
+              <circle cx="43" cy="40.5" r="3.1" fill="#382718"/>
+              <circle cx="30" cy="39.5" r="1.1" fill="#ffffff"/>
+              <circle cx="44" cy="39.5" r="1.1" fill="#ffffff"/>
+              <circle cx="22.5" cy="45" r="4.2" fill="#f7b7c4"/>
+              <circle cx="49.5" cy="45" r="4.2" fill="#f7b7c4"/>
+              <circle cx="36" cy="46.5" r="2.7" fill="#c97238"/>
+              <path d="M32.5 51.5C34 53 35.1 52.6 36 51.4C36.9 52.6 38 53 39.5 51.5" stroke="#382718" stroke-width="2.1" stroke-linecap="round"/>
             </svg>
           `
         },
         sloth: {
-          tag: "Sloth · Calm Pacing",
-          quote: "No rushing needed — pace yourself across your study days and protect your revision buffer.",
+          kicker: "Sleepy, peaceful & unhurried",
+          heading: "Sloth's Calm Treehouse",
+          tag: "Sloth · Peaceful Pace",
+          quote: "Sleepy, peaceful, and steady — no need to sprint when your plan already maps out every day.",
+          deskTitle: "Calm Leaf Canopy",
+          deskSub: "Rested mind, unhurried pace, gentle revision.",
+          propSvg: `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 34C16 16 32 10 42 12C34 26 22 34 8 34Z" fill="#a8d5b5" stroke="#3f5d47" stroke-width="1.8"/>
+              <path d="M8 34L37 16" stroke="#3f5d47" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          `,
           svg: `
-            <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="24" cy="27.5" rx="14" ry="11.5" fill="#dce4d9" stroke="#232b24" stroke-width="2"/>
-              <ellipse cx="18.5" cy="27.5" rx="4.5" ry="5.5" fill="#f4f7f2" stroke="#232b24" stroke-width="1.6"/>
-              <ellipse cx="29.5" cy="27.5" rx="4.5" ry="5.5" fill="#f4f7f2" stroke="#232b24" stroke-width="1.6"/>
-              <circle cx="18.5" cy="27.5" r="1.8" fill="#232b24"/>
-              <circle cx="29.5" cy="27.5" r="1.8" fill="#232b24"/>
-              <ellipse cx="24" cy="30.5" rx="2.4" ry="1.7" fill="#556e57"/>
-              <path d="M21.2 34.2C22.6 35.3 25.4 35.3 26.8 34.2" stroke="#232b24" stroke-width="1.8" stroke-linecap="round"/>
+            <svg width="68" height="68" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="36" cy="42" rx="21.5" ry="17.5" fill="#e4ede6" stroke="#222c25" stroke-width="2.4"/>
+              <ellipse cx="27.5" cy="42" rx="7.2" ry="8.5" fill="#f8fbf9" stroke="#222c25" stroke-width="2"/>
+              <ellipse cx="44.5" cy="42" rx="7.2" ry="8.5" fill="#f8fbf9" stroke="#222c25" stroke-width="2"/>
+              <path d="M24.5 42C26 40.2 29 40.2 30.5 42" stroke="#222c25" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M41.5 42C43 40.2 46 40.2 47.5 42" stroke="#222c25" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="36" cy="46.5" rx="3.6" ry="2.5" fill="#6b8f74"/>
+              <path d="M31.5 52C33.8 54 38.2 54 40.5 52" stroke="#222c25" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           `
         }
@@ -854,18 +1126,31 @@
         root.setAttribute("data-pet", key);
 
         const mascotEl = root.querySelector("[data-p2p-pet-mascot]");
+        const kickerEl = root.querySelector("[data-p2p-pet-kicker]");
+        const headingEl = root.querySelector("[data-p2p-pet-heading]");
         const quoteEl = root.querySelector("[data-p2p-pet-quote]");
         const tagEl = root.querySelector("[data-p2p-pet-tag]");
+        const deskTitleEl = root.querySelector("[data-p2p-desk-title]");
+        const deskSubEl = root.querySelector("[data-p2p-desk-sub]");
+        const propEl = root.querySelector("[data-p2p-pet-prop]");
 
         if (mascotEl) mascotEl.innerHTML = theme.svg;
+        if (kickerEl) kickerEl.textContent = theme.kicker;
+        if (headingEl) headingEl.textContent = theme.heading;
         if (quoteEl) quoteEl.textContent = theme.quote;
         if (tagEl) tagEl.textContent = theme.tag;
+        if (deskTitleEl) deskTitleEl.textContent = theme.deskTitle;
+        if (deskSubEl) deskSubEl.textContent = theme.deskSub;
+        if (propEl) propEl.innerHTML = theme.propSvg;
 
         root.querySelectorAll("[data-p2p-pet-btn]").forEach((btn) => {
           btn.classList.toggle("is-active", btn.getAttribute("data-p2p-pet-btn") === key);
         });
       }
 
+      /**
+       * Parses and clamps numeric user inputs safely.
+       */
       function readInputs(root) {
         const getNum = (key, fallback) => {
           const el = root.querySelector(`[data-p2p-input="${key}"]`);
@@ -882,6 +1167,9 @@
         };
       }
 
+      /**
+       * Adds `offsetDays` to a base calendar date at local midnight.
+       */
       function addDays(baseDate, offsetDays) {
         return new Date(
           baseDate.getFullYear(),
@@ -890,6 +1178,9 @@
         );
       }
 
+      /**
+       * Formats a Date cleanly (e.g., "Wed, Dec 9").
+       */
       function formatShortDate(date) {
         return date.toLocaleDateString(undefined, {
           weekday: "short",
@@ -898,6 +1189,9 @@
         });
       }
 
+      /**
+       * Formats a Date with year for the exam summary card.
+       */
       function formatFullDate(date) {
         return date.toLocaleDateString(undefined, {
           weekday: "short",
@@ -907,6 +1201,9 @@
         });
       }
 
+      /**
+       * Formats a fractional or whole chapter range cleanly (e.g., "Ch. 1 – 2.5").
+       */
       function formatChapterRange(startVal, endVal) {
         const fmt = (n) => {
           const rounded = Math.round(n * 10) / 10;
@@ -918,6 +1215,10 @@
         return `Ch. ${fmt(startVal)} – ${fmt(endVal)}`;
       }
 
+      /**
+       * Pure calculation helper: divides chapters across study days and
+       * reserves trailing buffer days for revision.
+       */
       function buildPlan(raw, today) {
         const notices = [];
         let noticeType = "warn";
@@ -1029,6 +1330,9 @@
         };
       }
 
+      /**
+       * Renders computed metrics and day-by-day rows into the scoped widget DOM.
+       */
       function renderPlan(root, plan) {
         const noticeEl = root.querySelector("[data-p2p-notice]");
         const dailyTargetEl = root.querySelector("[data-p2p-daily-target]");
@@ -1162,6 +1466,3 @@
   </script>
 </body>
 </html>
-```[cite: 6]
-
-If you'd like this synced to a specific pet already chosen on your friend's `Study Buddy` screen—or want to extract this into a React component (`.jsx`) to match `ExamPanicCalculatorPage.jsx`—let me know[cite: 8, 9]!
